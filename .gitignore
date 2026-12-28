@@ -17,3 +17,9 @@ node_modules/
 Thumbs.db
 desktop.ini
 *.log
+
+# Local backup archives & extra local folders
+*.zip
+MindQuest (14).html
+Mindquest/
+files (1)/
