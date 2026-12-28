@@ -1,0 +1,67 @@
+:root {
+  /* MindQuest Dark Theme Palette */
+  --mq-bg-primary: #12121A;
+  --mq-bg-secondary: #1C1C28;
+  --mq-bg-card: #242433;
+  --mq-bg-card-hover: #2C2C3E;
+  --mq-bg-elevated: #2E2E42;
+
+  /* Accent & Brand */
+  --mq-accent: #9B8AFF;
+  --mq-accent-hover: #B0A3FF;
+  --mq-accent-soft: rgba(155, 138, 255, 0.14);
+  --mq-accent-border: rgba(155, 138, 255, 0.35);
+
+  /* Text */
+  --mq-text-primary: #F5F3FF;
+  --mq-text-secondary: #A5A3B5;
+  --mq-text-muted: #76748A;
+
+  /* Semantic */
+  --mq-success: #4ADE80;
+  --mq-success-soft: rgba(74, 222, 128, 0.14);
+  --mq-warning: #FBBF24;
+  --mq-warning-soft: rgba(251, 191, 36, 0.14);
+  --mq-danger: #F87171;
+  --mq-danger-soft: rgba(248, 113, 113, 0.14);
+  --mq-info: #38BDF8;
+  --mq-info-soft: rgba(56, 189, 248, 0.14);
+
+  /* Borders & Dividers */
+  --mq-border: rgba(245, 243, 255, 0.08);
+  --mq-border-strong: rgba(245, 243, 255, 0.16);
+
+  /* Typography */
+  --mq-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --mq-font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
+
+  /* Spacing */
+  --mq-space-1: 0.25rem;
+  --mq-space-2: 0.5rem;
+  --mq-space-3: 0.75rem;
+  --mq-space-4: 1rem;
+  --mq-space-5: 1.25rem;
+  --mq-space-6: 1.5rem;
+  --mq-space-8: 2rem;
+  --mq-space-10: 2.5rem;
+  --mq-space-12: 3rem;
+
+  /* Radii */
+  --mq-radius-sm: 0.5rem;
+  --mq-radius-md: 0.75rem;
+  --mq-radius-lg: 1rem;
+  --mq-radius-xl: 1.25rem;
+  --mq-radius-full: 9999px;
+
+  /* Shadows */
+  --mq-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --mq-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --mq-shadow-glow: 0 0 24px rgba(155, 138, 255, 0.18);
+
+  /* Transitions */
+  --mq-transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --mq-transition-base: 240ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layout */
+  --mq-max-width: 1120px;
+}

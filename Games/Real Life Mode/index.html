@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>MindQuest — Real Life Mode</title>
+  <link rel="stylesheet" href="./css/real-life-mode.css" />
+</head>
+<body>
+  <div class="mq-app">
+    <header class="mq-header">
+      <div class="mq-header-inner">
+        <button type="button" class="mq-brand" id="nav-home" aria-label="MindQuest Real Life Mode Home">
+          <span class="mq-brand-mark" aria-hidden="true">M</span>
+          <span class="mq-brand-text">
+            <span class="mq-brand-name">MindQuest</span>
+            <span class="mq-brand-sub">Real Life Mode</span>
+          </span>
+        </button>
+
+        <nav class="mq-nav" aria-label="Primary navigation">
+          <button type="button" class="mq-nav-link" id="nav-explore">Scenarios</button>
+          <button type="button" class="mq-nav-link" id="nav-progress">Your Activity</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="mq-main" id="app-root" aria-live="polite">
+      <section class="mq-card mq-loading-state">
+        <div class="mq-spinner" aria-hidden="true"></div>
+        <p class="mq-muted">Loading scenarios…</p>
+      </section>
+    </main>
+
+    <footer class="mq-footer">
+      <div class="mq-footer-inner">
+        <span>MindQuest Real Life Mode &mdash; Educational scenarios for reflection, not clinical assessments.</span>
+        <span id="footer-schema-info" class="mq-muted"></span>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

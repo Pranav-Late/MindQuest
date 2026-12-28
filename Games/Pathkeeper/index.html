@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pathkeeper — MindQuest</title>
+  <meta name="description" content="Pathkeeper is a spatial memory cognitive game on MindQuest. Observe, remember, and reproduce increasingly complex routes across a grid." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/theme.css" />
+  <link rel="stylesheet" href="./styles/pathkeeper.css" />
+</head>
+<body>
+  <div class="mq-app">
+    <header class="mq-header">
+      <div class="mq-header-inner">
+        <div class="mq-brand">
+          <div class="mq-logo" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="2" width="8" height="8" rx="2" fill="currentColor" opacity="0.9"/>
+              <rect x="14" y="2" width="8" height="8" rx="2" fill="currentColor" opacity="0.4"/>
+              <rect x="2" y="14" width="8" height="8" rx="2" fill="currentColor" opacity="0.4"/>
+              <rect x="14" y="14" width="8" height="8" rx="2" fill="#38BDF8"/>
+            </svg>
+          </div>
+          <div class="mq-brand-text">
+            <span class="mq-brand-name">MindQuest</span>
+            <span class="mq-brand-divider" aria-hidden="true">/</span>
+            <span class="mq-game-name">Pathkeeper</span>
+          </div>
+        </div>
+        <div class="mq-header-meta">
+          <span class="mq-skill-pill">Spatial Memory</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="app-root" class="mq-main" aria-live="polite"></main>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

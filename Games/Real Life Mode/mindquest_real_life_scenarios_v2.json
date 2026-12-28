@@ -1,0 +1,1145 @@
+{
+  "schema_version": "2.0",
+  "content_type": "mindquest_real_life_scenarios",
+  "language": "en",
+  "notes": {
+    "purpose": "Original educational scenarios for reflection and discussion. They are not clinical assessments or diagnostic tools.",
+    "scoring": "Do not treat options as universally right or wrong. Feedback is contextual; some scenarios intentionally have more than one constructive response.",
+    "source_policy": "Scenario wording, answer options and feedback are original adaptations informed by the cited frameworks and resources. They are not verbatim reproductions.",
+    "implementation": "Each option has an ID, display text and feedback. Render all four options. Save the selected option and scenario ID in the session record."
+  },
+  "scenarios": [
+    {
+      "id": "scenario_01",
+      "title": "The Unexpected Criticism",
+      "category": "emotional_awareness",
+      "skill_tags": [
+        "self_awareness",
+        "emotional_regulation",
+        "receiving_feedback"
+      ],
+      "scenario": "You've spent several days preparing a presentation. During the presentation, your teacher points out several mistakes in front of the entire class. You feel embarrassed and frustrated because you genuinely worked hard.",
+      "question": "How would you respond?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Immediately defend your work and explain why the teacher is wrong.",
+          "feedback": "Defending yourself immediately may prevent you from understanding useful feedback. You can disagree respectfully, but first try to understand the criticism.",
+          "detailed_explanation": {
+            "understanding_the_response": "Wanting to protect work you care about is understandable, especially when feedback is public. Defending your work immediately, though, can make it harder to hear the specific point being raised.",
+            "possible_consequences": [
+              "The conversation may become focused on defending positions instead of understanding the feedback.",
+              "You may miss a useful suggestion, even if some of the criticism is unfair."
+            ],
+            "alternative_approach": "You could first ask for a specific example, then explain calmly where you see things differently.",
+            "key_takeaway": "You can take feedback seriously without automatically agreeing with every part of it."
+          }
+        },
+        {
+          "id": "B",
+          "text": "Stay silent and decide never to volunteer again.",
+          "feedback": "Taking criticism personally can make you avoid future opportunities. One difficult experience does not define your ability.",
+          "detailed_explanation": {
+            "understanding_the_response": "Staying quiet can give you time to process an uncomfortable moment. Deciding never to volunteer again is a much bigger conclusion to draw from one experience.",
+            "possible_consequences": [
+              "You may avoid future opportunities that could help you practise.",
+              "The original feedback may remain unclear because you did not get a chance to ask questions."
+            ],
+            "alternative_approach": "Give yourself time to settle, then decide whether you want clarification or another opportunity to present.",
+            "key_takeaway": "One difficult experience does not have to decide what opportunities you take next."
+          }
+        },
+        {
+          "id": "C",
+          "text": "Listen to the feedback, acknowledge how you feel and ask what could be improved.",
+          "feedback": "You recognise your emotions without letting them completely control your response. You also turn criticism into an opportunity to learn.",
+          "detailed_explanation": {
+            "understanding_the_response": "Listening first gives you a chance to understand what the teacher noticed. Asking for a concrete improvement makes the feedback more useful while still leaving room for your own perspective.",
+            "possible_consequences": [
+              "You may identify a specific skill to practise.",
+              "The conversation may stay focused on improving the work rather than assigning blame."
+            ],
+            "alternative_approach": "If you disagree with a point, you can ask a follow-up question and explain your reasoning respectfully.",
+            "key_takeaway": "Being open to feedback and thinking independently can happen at the same time."
+          }
+        },
+        {
+          "id": "D",
+          "text": "Ignore the feedback because you know how much effort you put in.",
+          "feedback": "Effort matters, but it does not automatically mean the result cannot improve. Try separating the effort you invested from the quality of the final result.",
+          "detailed_explanation": {
+            "understanding_the_response": "Your effort is real and worth recognising. At the same time, effort and outcome are different: a person can work hard and still discover something they could improve.",
+            "possible_consequences": [
+              "You may protect your confidence in the moment.",
+              "You may also miss information that could make your next presentation stronger."
+            ],
+            "alternative_approach": "Acknowledge the effort you put in, then decide which parts of the feedback are useful, relevant or worth questioning.",
+            "key_takeaway": "You do not have to dismiss your effort or dismiss all feedback; you can evaluate each point."
+          }
+        }
+      ],
+      "reflection_prompt": "How do you usually react when someone points out your mistakes?",
+      "source": {
+        "name": "CASEL Framework for Systemic Social and Emotional Learning",
+        "url": "https://casel.org/fundamentals-of-sel/",
+        "basis": "Self-awareness and self-management competencies; original scenario adapted to a classroom feedback situation."
+      },
+      "alternative_perspectives": {
+        "title": "Explore another perspective",
+        "description": "The same situation can look different when one detail changes. Consider how that might affect your response.",
+        "perspectives": [
+          {
+            "id": "p1",
+            "change": "The teacher gives the criticism privately rather than in front of the class.",
+            "prompt": "Would the private setting change how you receive or respond to the feedback? Why?"
+          },
+          {
+            "id": "p2",
+            "change": "You believe one specific criticism is factually incorrect.",
+            "prompt": "How could you explain your perspective while still understanding the teacher's point?"
+          }
+        ]
+      },
+      "custom_response": {
+        "enabled": true,
+        "label": "I'd approach this differently",
+        "input_prompt": "Describe what you would do in this situation and why.",
+        "placeholder": "I would...",
+        "feedback_mode": "guided_reflection",
+        "disclaimer": "Your written response is not automatically scored or judged. These prompts help you examine your own reasoning.",
+        "reflection_questions": [
+          "What matters most to you in this situation?",
+          "What feelings, needs or assumptions might influence your response?",
+          "Who else could be affected, and how might they see the situation?",
+          "What are two possible consequences of your approach?",
+          "Is there another response you would consider after thinking it through?"
+        ],
+        "closing_message": "There may be several reasonable ways to respond. Use these questions to explore your thinking; you do not need to match one of the listed options."
+      }
+    },
+    {
+      "id": "scenario_02",
+      "title": "The Pressure Cooker",
+      "category": "emotional_awareness",
+      "skill_tags": [
+        "stress_management",
+        "self_management",
+        "prioritisation"
+      ],
+      "scenario": "You have three assignments due within two days. You also have an important examination approaching. You know you need to work, but thinking about everything at once makes you feel overwhelmed.",
+      "question": "What would you do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Try completing everything simultaneously.",
+          "feedback": "Switching between several tasks can make it harder to concentrate. Try identifying one priority and giving it your attention before moving on.",
+          "detailed_explanation": {
+            "understanding_the_response": "Trying to handle everything at once can feel like taking action, especially when several deadlines are close. But rapidly switching between tasks can make it difficult to see what is actually getting finished.",
+            "possible_consequences": [
+              "You may spend energy moving between tasks without completing the most urgent one.",
+              "It may become harder to notice which task needs the most time."
+            ],
+            "alternative_approach": "List the tasks, note their deadlines and choose one manageable next step before switching.",
+            "key_takeaway": "Feeling busy and making progress are not always the same thing."
+          }
+        },
+        {
+          "id": "B",
+          "text": "Avoid thinking about the work and spend the day doing something else.",
+          "feedback": "A break can be useful, but avoiding the situation indefinitely may increase pressure. A small first step can make restarting easier.",
+          "detailed_explanation": {
+            "understanding_the_response": "Stepping away can sometimes help when your mind feels overloaded. The difficulty is when a break turns into avoiding the work without deciding when or how to return.",
+            "possible_consequences": [
+              "You may get temporary relief.",
+              "The remaining work may feel more stressful if deadlines get closer."
+            ],
+            "alternative_approach": "Choose a defined break, then return to one small task rather than trying to solve everything immediately.",
+            "key_takeaway": "Rest can be part of a plan; it does not have to mean giving up on the task."
+          }
+        },
+        {
+          "id": "C",
+          "text": "Break the work into smaller tasks, prioritise deadlines and begin with one manageable task.",
+          "feedback": "Breaking a large workload into manageable steps makes it easier to see what needs attention first. A realistic plan can reduce uncertainty and help you get started.",
+          "detailed_explanation": {
+            "understanding_the_response": "Breaking a large workload into smaller tasks makes the situation easier to understand. Prioritising deadlines and starting with one manageable action can turn a vague worry into a practical plan.",
+            "possible_consequences": [
+              "You may gain a clearer view of what needs attention first.",
+              "Completing one step can make it easier to choose the next one."
+            ],
+            "alternative_approach": "Check whether your plan is realistic, include breaks and adjust it if a task takes longer than expected.",
+            "key_takeaway": "A useful plan is flexible: it helps you begin, but it can change as you learn more."
+          }
+        },
+        {
+          "id": "D",
+          "text": "Stay awake as long as necessary and attempt to finish everything in one sitting.",
+          "feedback": "Trying to solve everything by sacrificing sleep can affect concentration and performance. A useful plan includes realistic work periods and rest.",
+          "detailed_explanation": {
+            "understanding_the_response": "Wanting to finish everything shows that the deadlines matter to you. However, relying on an all-night effort can make concentration and decision-making harder when you need them.",
+            "possible_consequences": [
+              "You may complete some work quickly in the short term.",
+              "Fatigue may affect the quality of your work and how well you function the next day."
+            ],
+            "alternative_approach": "Estimate the time each task needs, prioritise, and protect enough time for sleep and breaks.",
+            "key_takeaway": "A sustainable plan is usually more useful than treating exhaustion as proof of effort."
+          }
+        }
+      ],
+      "reflection_prompt": "When you feel overwhelmed, do you tend to organise, avoid or rush?",
+      "source": {
+        "name": "CASEL Framework and Evidence-Based Instruction in Social and Emotional Learning",
+        "url": "https://casel.org/fundamentals-of-sel/",
+        "basis": "Self-management, coping with stress and goal-setting; original academic workload scenario."
+      },
+      "alternative_perspectives": {
+        "title": "Explore another perspective",
+        "description": "The same situation can look different when one detail changes. Consider how that might affect your response.",
+        "perspectives": [
+          {
+            "id": "p1",
+            "change": "One assignment is much more important for an upcoming evaluation.",
+            "prompt": "How would you decide what to prioritise while still accounting for the other deadlines?"
+          },
+          {
+            "id": "p2",
+            "change": "A teammate offers to help with one task.",
+            "prompt": "What would you delegate, and how would you make sure the arrangement is fair?"
+          }
+        ]
+      },
+      "custom_response": {
+        "enabled": true,
+        "label": "I'd approach this differently",
+        "input_prompt": "Describe what you would do in this situation and why.",
+        "placeholder": "I would...",
+        "feedback_mode": "guided_reflection",
+        "disclaimer": "Your written response is not automatically scored or judged. These prompts help you examine your own reasoning.",
+        "reflection_questions": [
+          "What matters most to you in this situation?",
+          "What feelings, needs or assumptions might influence your response?",
+          "Who else could be affected, and how might they see the situation?",
+          "What are two possible consequences of your approach?",
+          "Is there another response you would consider after thinking it through?"
+        ],
+        "closing_message": "There may be several reasonable ways to respond. Use these questions to explore your thinking; you do not need to match one of the listed options."
+      }
+    },
+    {
+      "id": "scenario_03",
+      "title": "The Anger Trigger",
+      "category": "emotional_awareness",
+      "skill_tags": [
+        "emotional_regulation",
+        "impulse_control",
+        "assertive_communication"
+      ],
+      "scenario": "A friend makes a joke about you in front of other people. Everyone laughs, but you find the joke hurtful. You feel angry and want them to understand that what they said was not okay.",
+      "question": "What would you do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Make an equally hurtful joke about them.",
+          "feedback": "Responding with another hurtful comment may escalate the conflict instead of resolving it. It can also shift attention away from explaining what bothered you.",
+          "detailed_explanation": {
+            "understanding_the_response": "A hurtful joke can make you want the other person to feel the same embarrassment you felt. Returning the insult may communicate anger, but it can also turn the situation into a contest.",
+            "possible_consequences": [
+              "The disagreement may escalate or become public again.",
+              "The original issue may get lost because both people are reacting to each other."
+            ],
+            "alternative_approach": "If you need a moment, take it. Later, explain what felt hurtful and what you would prefer next time.",
+            "key_takeaway": "You can stand up for yourself without copying behaviour that upset you."
+          }
+        },
+        {
+          "id": "B",
+          "text": "Pretend everything is fine, even though it bothers you.",
+          "feedback": "Choosing not to respond immediately can give you time to think, but pretending nothing happened may leave the underlying issue unresolved.",
+          "detailed_explanation": {
+            "understanding_the_response": "Choosing not to react immediately can be a deliberate way to avoid escalating a moment. Pretending it did not matter, however, may leave you carrying frustration or make it unclear that a boundary was crossed.",
+            "possible_consequences": [
+              "The moment may pass without an argument.",
+              "The other person may not realise the joke affected you."
+            ],
+            "alternative_approach": "You can decide later whether to bring it up, especially if it is part of a repeated pattern.",
+            "key_takeaway": "You do not have to address everything instantly, but your feelings still deserve consideration."
+          }
+        },
+        {
+          "id": "C",
+          "text": "Take a moment to settle down and explain privately why the joke upset you.",
+          "feedback": "You give yourself time to respond thoughtfully and communicate the impact of the joke without attacking the other person. This is an example of assertive communication.",
+          "detailed_explanation": {
+            "understanding_the_response": "Taking time to settle gives you a chance to choose your words. Explaining privately what affected you can make the conversation more specific and less focused on embarrassing either person.",
+            "possible_consequences": [
+              "The friend may better understand the impact of the joke.",
+              "A calm conversation may create room to agree on boundaries, though the friend may not respond as hoped."
+            ],
+            "alternative_approach": "Use a specific example and describe its impact; listen to their perspective while being clear about your boundary.",
+            "key_takeaway": "Assertive communication is clear and respectful; it is not the same as staying silent or attacking."
+          }
+        },
+        {
+          "id": "D",
+          "text": "Stop talking to them without explaining what happened.",
+          "feedback": "Taking space can be reasonable, especially if you need time or do not feel comfortable talking. If the relationship matters and it feels safe, explaining your concern may help.",
+          "detailed_explanation": {
+            "understanding_the_response": "Taking distance can be appropriate if you need space or do not feel ready to talk. Ending contact without explanation may leave the other person unsure what happened, although you are not obligated to have a conversation if it feels unsafe.",
+            "possible_consequences": [
+              "You may get room to process your feelings.",
+              "The misunderstanding may remain unresolved if both people want to repair the relationship."
+            ],
+            "alternative_approach": "Consider whether you want temporary space, a clear boundary or a conversation. Choose what feels safe and appropriate.",
+            "key_takeaway": "You can set boundaries and choose how much contact you want; explaining is an option, not an obligation."
+          }
+        }
+      ],
+      "reflection_prompt": "What's the difference between expressing anger and acting out of anger?",
+      "source": {
+        "name": "CASEL Framework for Systemic SEL",
+        "url": "https://casel.org/fundamentals-of-sel/",
+        "basis": "Self-management and relationship skills, including emotional regulation, communication and conflict resolution; original scenario."
+      },
+      "alternative_perspectives": {
+        "title": "Explore another perspective",
+        "description": "The same situation can look different when one detail changes. Consider how that might affect your response.",
+        "perspectives": [
+          {
+            "id": "p1",
+            "change": "Your friend apologises as soon as they realise the joke hurt you.",
+            "prompt": "Would that change what you want to communicate or what boundary you need?"
+          },
+          {
+            "id": "p2",
+            "change": "The same joke has happened several times after you asked them to stop.",
+            "prompt": "What boundary or additional support might be appropriate now?"
+          }
+        ]
+      },
+      "custom_response": {
+        "enabled": true,
+        "label": "I'd approach this differently",
+        "input_prompt": "Describe what you would do in this situation and why.",
+        "placeholder": "I would...",
+        "feedback_mode": "guided_reflection",
+        "disclaimer": "Your written response is not automatically scored or judged. These prompts help you examine your own reasoning.",
+        "reflection_questions": [
+          "What matters most to you in this situation?",
+          "What feelings, needs or assumptions might influence your response?",
+          "Who else could be affected, and how might they see the situation?",
+          "What are two possible consequences of your approach?",
+          "Is there another response you would consider after thinking it through?"
+        ],
+        "closing_message": "There may be several reasonable ways to respond. Use these questions to explore your thinking; you do not need to match one of the listed options."
+      }
+    },
+    {
+      "id": "scenario_04",
+      "title": "The Invisible Teammate",
+      "category": "social_intelligence",
+      "skill_tags": [
+        "empathy",
+        "inclusion",
+        "collaboration",
+        "social_awareness"
+      ],
+      "scenario": "You're working on a group project with four other students. Three members are close friends and keep discussing their ideas. One student barely speaks and isn't included in the discussion. You notice that the student seems uncomfortable.",
+      "question": "What would you do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Continue working because the project is progressing.",
+          "feedback": "The group may be making progress, but a quiet teammate can still have useful ideas. Collaboration involves noticing who is and is not getting an opportunity to contribute.",
+          "detailed_explanation": {
+            "understanding_the_response": "Focusing on completing the project is understandable, especially when time is limited. But a group can appear productive while one member's ideas and contributions are being overlooked.",
+            "possible_consequences": [
+              "The project may move forward quickly.",
+              "The quieter student may feel that their contribution is not wanted, and the group may miss a useful idea."
+            ],
+            "alternative_approach": "Pause briefly and invite each person to share an idea or take responsibility for a defined part.",
+            "key_takeaway": "A group's progress includes how it works together, not only whether it finishes."
+          }
+        },
+        {
+          "id": "B",
+          "text": "Ask the student what they think and create an opportunity for them to contribute.",
+          "feedback": "You notice the participation gap and make space for another person's perspective. This supports inclusion without assuming you know exactly how the student feels.",
+          "detailed_explanation": {
+            "understanding_the_response": "Inviting the quieter student to contribute creates an opening without assuming why they are quiet. They may have ideas, may need time, or may prefer another way to participate.",
+            "possible_consequences": [
+              "The group may hear a perspective it had missed.",
+              "The student may feel more included, though they should not be pressured to speak."
+            ],
+            "alternative_approach": "Offer a choice: share now, write an idea down, or take on a task that suits their strengths.",
+            "key_takeaway": "Inclusion means making room for participation while respecting individual comfort."
+          }
+        },
+        {
+          "id": "C",
+          "text": "Tell the other members that they're being inconsiderate.",
+          "feedback": "Speaking up about exclusion may be appropriate, but an accusatory opening can make people defensive. You could first invite the quieter member into the discussion and then address the group dynamic constructively.",
+          "detailed_explanation": {
+            "understanding_the_response": "Calling out the group may show that you noticed an unfair dynamic. If the first approach sounds accusatory, others may become defensive before understanding what needs to change.",
+            "possible_consequences": [
+              "The group may recognise the issue.",
+              "The discussion may shift toward blame instead of changing how decisions are made."
+            ],
+            "alternative_approach": "Describe what you noticed neutrally and suggest a practical change, such as hearing from everyone before deciding.",
+            "key_takeaway": "You can challenge an unhelpful group dynamic without labelling people as bad."
+          }
+        },
+        {
+          "id": "D",
+          "text": "Complete the project yourself to avoid further complications.",
+          "feedback": "Taking over may seem efficient, but it removes the opportunity for everyone to participate and learn. It can also create an unfair workload for you.",
+          "detailed_explanation": {
+            "understanding_the_response": "Taking over may feel like the fastest way to avoid tension or meet a deadline. It can also create an uneven workload and remove other members' chance to contribute.",
+            "possible_consequences": [
+              "You may have more control over the final output.",
+              "You may become overloaded, while teammates remain disconnected from the project."
+            ],
+            "alternative_approach": "Clarify the remaining tasks, divide them fairly and ask whether anyone needs a different way to contribute.",
+            "key_takeaway": "Solving a group problem does not always mean doing everything yourself."
+          }
+        }
+      ],
+      "reflection_prompt": "Have you ever noticed someone being excluded without anyone explicitly excluding them?",
+      "source": {
+        "name": "CASEL classroom scenario collection",
+        "url": "https://casel.org/",
+        "basis": "Adapted from a classroom group-work example involving three friends dominating a discussion while another student remains quiet; wording and options are original."
+      },
+      "alternative_perspectives": {
+        "title": "Explore another perspective",
+        "description": "The same situation can look different when one detail changes. Consider how that might affect your response.",
+        "perspectives": [
+          {
+            "id": "p1",
+            "change": "The quieter student says they prefer to contribute by writing rather than speaking.",
+            "prompt": "How could the group make that contribution part of the discussion?"
+          },
+          {
+            "id": "p2",
+            "change": "The deadline is very close and the group needs to make a decision quickly.",
+            "prompt": "How could you include different voices without losing sight of the deadline?"
+          }
+        ]
+      },
+      "custom_response": {
+        "enabled": true,
+        "label": "I'd approach this differently",
+        "input_prompt": "Describe what you would do in this situation and why.",
+        "placeholder": "I would...",
+        "feedback_mode": "guided_reflection",
+        "disclaimer": "Your written response is not automatically scored or judged. These prompts help you examine your own reasoning.",
+        "reflection_questions": [
+          "What matters most to you in this situation?",
+          "What feelings, needs or assumptions might influence your response?",
+          "Who else could be affected, and how might they see the situation?",
+          "What are two possible consequences of your approach?",
+          "Is there another response you would consider after thinking it through?"
+        ],
+        "closing_message": "There may be several reasonable ways to respond. Use these questions to explore your thinking; you do not need to match one of the listed options."
+      }
+    },
+    {
+      "id": "scenario_05",
+      "title": "The Misunderstood Message",
+      "category": "social_intelligence",
+      "skill_tags": [
+        "perspective_taking",
+        "communication",
+        "relationship_skills"
+      ],
+      "scenario": "You send an important message to a friend about something you've been planning together. They read it but don't respond for several hours. Later, you discover that they've been active on social media. You begin wondering whether they're deliberately ignoring you.",
+      "question": "What would you do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Send multiple messages asking why they're ignoring you.",
+          "feedback": "Repeated messages can create pressure without giving you more information. It may help to pause and ask directly when you have a chance to talk.",
+          "detailed_explanation": {
+            "understanding_the_response": "Wanting an answer makes sense when the message concerns a plan you care about. Sending several messages in a row may communicate urgency, but it can also make the other person feel pressured before you know what is happening.",
+            "possible_consequences": [
+              "You may get a response sooner.",
+              "The friend may feel overwhelmed or respond defensively."
+            ],
+            "alternative_approach": "Send one clear follow-up if needed, then choose a suitable time to ask directly.",
+            "key_takeaway": "A delay is information, but it does not by itself explain someone's intention."
+          }
+        },
+        {
+          "id": "B",
+          "text": "Assume they're no longer interested and stop communicating.",
+          "feedback": "You do not yet know why they have not responded. Treating an assumption as a fact can create an avoidable misunderstanding.",
+          "detailed_explanation": {
+            "understanding_the_response": "Stepping back can protect you from repeatedly checking for a reply. But deciding that the friend is no longer interested based only on a delay may turn uncertainty into a conclusion.",
+            "possible_consequences": [
+              "You may avoid waiting for a response.",
+              "A misunderstanding may grow if the friend had another reason for not replying."
+            ],
+            "alternative_approach": "Wait for a reasonable opportunity to talk and ask about the plan without accusing them.",
+            "key_takeaway": "Try separating what you observed from the story you are telling yourself about it."
+          }
+        },
+        {
+          "id": "C",
+          "text": "Consider other explanations and ask them calmly when you get an opportunity.",
+          "feedback": "You distinguish what you know from what you are assuming. A calm question gives the other person a chance to explain while keeping communication open.",
+          "detailed_explanation": {
+            "understanding_the_response": "Considering other explanations helps you avoid assuming you know the friend's intention. Asking calmly gives them a chance to explain and gives you a clearer basis for deciding what to do next.",
+            "possible_consequences": [
+              "You may learn that they were busy, distracted or unsure how to respond.",
+              "You may also discover that the plan needs to be discussed more clearly."
+            ],
+            "alternative_approach": "Use a neutral question, such as asking whether they had a chance to think about the plan.",
+            "key_takeaway": "Perspective-taking does not mean ignoring your needs; it means checking assumptions before acting on them."
+          }
+        },
+        {
+          "id": "D",
+          "text": "Post something indirectly targeted at them on social media.",
+          "feedback": "Indirect public hints can create more confusion and involve other people in a private disagreement. Direct, respectful communication is usually clearer.",
+          "detailed_explanation": {
+            "understanding_the_response": "Posting indirectly may feel like a way to express frustration without starting a direct conversation. But other people may interpret the post differently, and it can make a private misunderstanding public.",
+            "possible_consequences": [
+              "You may receive support from others.",
+              "The friend may feel targeted, and the original issue may become harder to resolve."
+            ],
+            "alternative_approach": "If you want clarity, communicate privately and directly. If you need to vent, choose a private and trusted outlet that respects everyone's privacy.",
+            "key_takeaway": "Clear communication usually gives people a better chance to understand what you mean."
+          }
+        }
+      ],
+      "reflection_prompt": "How often do you mistake your assumptions about someone else's intentions for facts?",
+      "source": {
+        "name": "CASEL Framework for Systemic SEL",
+        "url": "https://casel.org/fundamentals-of-sel/",
+        "basis": "Social awareness and relationship skills, particularly perspective-taking and clear communication; original modern communication scenario."
+      },
+      "alternative_perspectives": {
+        "title": "Explore another perspective",
+        "description": "The same situation can look different when one detail changes. Consider how that might affect your response.",
+        "perspectives": [
+          {
+            "id": "p1",
+            "change": "Your friend later explains that they were dealing with an unexpected problem.",
+            "prompt": "How might that information change your interpretation of the delayed reply?"
+          },
+          {
+            "id": "p2",
+            "change": "This has happened repeatedly and it affects plans you make together.",
+            "prompt": "How could you explain the impact and agree on clearer communication?"
+          }
+        ]
+      },
+      "custom_response": {
+        "enabled": true,
+        "label": "I'd approach this differently",
+        "input_prompt": "Describe what you would do in this situation and why.",
+        "placeholder": "I would...",
+        "feedback_mode": "guided_reflection",
+        "disclaimer": "Your written response is not automatically scored or judged. These prompts help you examine your own reasoning.",
+        "reflection_questions": [
+          "What matters most to you in this situation?",
+          "What feelings, needs or assumptions might influence your response?",
+          "Who else could be affected, and how might they see the situation?",
+          "What are two possible consequences of your approach?",
+          "Is there another response you would consider after thinking it through?"
+        ],
+        "closing_message": "There may be several reasonable ways to respond. Use these questions to explore your thinking; you do not need to match one of the listed options."
+      }
+    },
+    {
+      "id": "scenario_06",
+      "title": "The Friend in Need",
+      "category": "social_intelligence",
+      "skill_tags": [
+        "empathy",
+        "supportive_relationships",
+        "respecting_boundaries",
+        "seeking_help"
+      ],
+      "scenario": "A close friend who is usually cheerful has become unusually quiet recently. They stop participating in conversations and seem less interested in activities they normally enjoy. One day, you ask if everything is okay, and they respond, 'I'm fine. Don't worry about it.'",
+      "question": "What would you do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Keep asking questions until they tell you what's happening.",
+          "feedback": "Your concern may be genuine, but repeatedly questioning someone can make them uncomfortable. Let them know you are willing to listen and allow them some choice over when to talk.",
+          "detailed_explanation": {
+            "understanding_the_response": "You may be asking repeatedly because you care and want to help. Still, someone who is not ready to talk may experience repeated questions as pressure rather than support.",
+            "possible_consequences": [
+              "Your friend may understand that you are concerned.",
+              "They may also withdraw if they feel they must explain themselves before they are ready."
+            ],
+            "alternative_approach": "Offer a simple invitation to talk, then give them space while remaining approachable.",
+            "key_takeaway": "Support is not measured by how much information someone shares with you."
+          }
+        },
+        {
+          "id": "B",
+          "text": "Assume they want to be left alone and stop approaching them.",
+          "feedback": "Respecting someone's space matters, but completely withdrawing may leave them feeling unsupported. A gentle check-in can communicate that you care without demanding an explanation.",
+          "detailed_explanation": {
+            "understanding_the_response": "Respecting someone's space can be considerate, particularly when they say they are fine. Assuming that means you should disappear completely may remove a low-pressure source of support.",
+            "possible_consequences": [
+              "Your friend may appreciate not being questioned.",
+              "They may also interpret your silence as a loss of interest."
+            ],
+            "alternative_approach": "Check in gently later, invite them to spend time together and let them choose whether to talk.",
+            "key_takeaway": "You can respect privacy and still show that you are available."
+          }
+        },
+        {
+          "id": "C",
+          "text": "Let them know you're available to listen without pressuring them to share.",
+          "feedback": "You offer support while respecting their boundaries. If you become concerned that they may be unsafe or need more help, involve a trusted adult rather than trying to manage the situation alone.",
+          "detailed_explanation": {
+            "understanding_the_response": "Offering to listen without demanding details respects your friend's choice and communicates care. You do not need to solve the problem or become their only source of support.",
+            "possible_consequences": [
+              "Your friend may feel less pressure to explain immediately.",
+              "They may choose to talk later, or they may prefer another trusted person."
+            ],
+            "alternative_approach": "Keep the invitation open. If you have a serious concern about their safety, tell a trusted adult rather than keeping it to yourself.",
+            "key_takeaway": "Being a supportive friend includes knowing when to involve someone who can help."
+          }
+        },
+        {
+          "id": "D",
+          "text": "Tell other friends about their behaviour so everyone can investigate.",
+          "feedback": "Sharing someone's personal situation without permission can damage trust. If there is a genuine safety concern, speak privately with a trusted adult who can help.",
+          "detailed_explanation": {
+            "understanding_the_response": "Wanting other people to help may come from concern. Sharing personal details widely, however, can affect your friend's privacy and make them feel watched or exposed.",
+            "possible_consequences": [
+              "More people may notice that your friend needs support.",
+              "Your friend may lose trust if private information spreads."
+            ],
+            "alternative_approach": "If there is no immediate safety concern, speak to your friend privately. If you are worried about their safety, share only what is necessary with a trusted adult.",
+            "key_takeaway": "Respect privacy, but do not promise secrecy about a serious safety concern."
+          }
+        }
+      ],
+      "reflection_prompt": "How can you support someone without forcing them to talk?",
+      "source": {
+        "name": "CASEL Framework for Systemic SEL",
+        "url": "https://casel.org/fundamentals-of-sel/",
+        "basis": "Social awareness, empathy and relationship skills; original scenario. Safety guidance is included to avoid placing responsibility for serious concerns on a peer."
+      },
+      "alternative_perspectives": {
+        "title": "Explore another perspective",
+        "description": "The same situation can look different when one detail changes. Consider how that might affect your response.",
+        "perspectives": [
+          {
+            "id": "p1",
+            "change": "Your friend says they do not want to talk, but would like company.",
+            "prompt": "What could supportive company look like while respecting their preference?"
+          },
+          {
+            "id": "p2",
+            "change": "You become worried that your friend may not be safe.",
+            "prompt": "Which trusted adult or appropriate support person could you involve, and what would you share?"
+          }
+        ]
+      },
+      "custom_response": {
+        "enabled": true,
+        "label": "I'd approach this differently",
+        "input_prompt": "Describe what you would do in this situation and why.",
+        "placeholder": "I would...",
+        "feedback_mode": "guided_reflection",
+        "disclaimer": "Your written response is not automatically scored or judged. These prompts help you examine your own reasoning.",
+        "reflection_questions": [
+          "What matters most to you in this situation?",
+          "What feelings, needs or assumptions might influence your response?",
+          "Who else could be affected, and how might they see the situation?",
+          "What are two possible consequences of your approach?",
+          "Is there another response you would consider after thinking it through?"
+        ],
+        "closing_message": "There may be several reasonable ways to respond. Use these questions to explore your thinking; you do not need to match one of the listed options."
+      }
+    },
+    {
+      "id": "scenario_07",
+      "title": "The Shortcut",
+      "category": "decision_making",
+      "skill_tags": [
+        "responsible_decision_making",
+        "integrity",
+        "peer_pressure"
+      ],
+      "scenario": "Your examination is approaching, and one of your classmates offers to share answers with you during the test. They tell you that everyone does it and that refusing will only put you at a disadvantage. You haven't prepared as well as you wanted to.",
+      "question": "What would you do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Accept the answers because you don't want to risk your grades.",
+          "feedback": "This may seem beneficial immediately, but it compromises academic integrity and can lead to consequences. It also does not help you understand the material.",
+          "detailed_explanation": {
+            "understanding_the_response": "The pressure to protect your grade can feel strong, particularly when someone presents cheating as normal. Accepting answers may seem like a quick solution, but it does not show what you understand and may violate assessment rules.",
+            "possible_consequences": [
+              "You may believe the immediate risk to your grade is lower.",
+              "You could face academic consequences and miss the chance to identify what you need to learn."
+            ],
+            "alternative_approach": "Focus on what you can answer honestly and make a plan to get help with the topics you found difficult.",
+            "key_takeaway": "A pressured shortcut can create consequences beyond the immediate assessment."
+          }
+        },
+        {
+          "id": "B",
+          "text": "Refuse and focus on answering what you know.",
+          "feedback": "You maintain your integrity despite peer pressure. You can focus on doing your best with the knowledge you have and learn from the result.",
+          "detailed_explanation": {
+            "understanding_the_response": "Refusing the offer is one way to maintain a boundary under peer pressure. You can still feel worried about the result; integrity does not require pretending the situation is easy.",
+            "possible_consequences": [
+              "You can answer based on your own preparation.",
+              "The result may show areas where you need more support or a different study approach."
+            ],
+            "alternative_approach": "After the assessment, identify topics to review and ask for legitimate help if you need it.",
+            "key_takeaway": "You can make a values-based choice while acknowledging that it may feel difficult."
+          }
+        },
+        {
+          "id": "C",
+          "text": "Consider accepting only if you get stuck.",
+          "feedback": "Making an exception under pressure can still compromise your values and put you at risk. It may help to decide your boundary before entering the situation.",
+          "detailed_explanation": {
+            "understanding_the_response": "Thinking about accepting only when stuck may feel like a compromise. However, the boundary is still unclear, and the pressure of the moment may make it easier to cross it.",
+            "possible_consequences": [
+              "You may feel temporarily reassured by having a backup.",
+              "You may face the same integrity and rule-related consequences as accepting answers more broadly."
+            ],
+            "alternative_approach": "Decide your boundary before the assessment and ask for help studying beforehand instead.",
+            "key_takeaway": "It can be easier to follow a boundary when you decide it before pressure builds."
+          }
+        },
+        {
+          "id": "D",
+          "text": "Ask your friend to help you understand the topics before the examination instead.",
+          "feedback": "You redirect the situation toward legitimate learning and cooperation. Asking for help before an assessment is a constructive alternative to sharing answers during it.",
+          "detailed_explanation": {
+            "understanding_the_response": "Redirecting the offer toward studying together changes the situation from an unfair shortcut into a chance to learn. It also gives your friend a constructive way to help.",
+            "possible_consequences": [
+              "You may clarify topics before the examination.",
+              "You and your friend can strengthen understanding without compromising the assessment."
+            ],
+            "alternative_approach": "Choose a specific topic or question to review together, while following your institution's assessment rules.",
+            "key_takeaway": "Asking for help is not the same as avoiding responsibility; it can be part of preparing responsibly."
+          }
+        }
+      ],
+      "reflection_prompt": "Would you make the same decision if nobody could find out what you chose?",
+      "source": {
+        "name": "CASEL Framework for Systemic SEL",
+        "url": "https://casel.org/fundamentals-of-sel/",
+        "basis": "Responsible decision-making, ethical choices and considering consequences; original academic-integrity scenario."
+      },
+      "alternative_perspectives": {
+        "title": "Explore another perspective",
+        "description": "The same situation can look different when one detail changes. Consider how that might affect your response.",
+        "perspectives": [
+          {
+            "id": "p1",
+            "change": "Your friend says they will stop being friends with you if you refuse.",
+            "prompt": "How could you respond to the pressure while staying respectful and keeping your boundary?"
+          },
+          {
+            "id": "p2",
+            "change": "You realise before the exam that you do not understand an important topic.",
+            "prompt": "What legitimate support could you seek before the assessment?"
+          }
+        ]
+      },
+      "custom_response": {
+        "enabled": true,
+        "label": "I'd approach this differently",
+        "input_prompt": "Describe what you would do in this situation and why.",
+        "placeholder": "I would...",
+        "feedback_mode": "guided_reflection",
+        "disclaimer": "Your written response is not automatically scored or judged. These prompts help you examine your own reasoning.",
+        "reflection_questions": [
+          "What matters most to you in this situation?",
+          "What feelings, needs or assumptions might influence your response?",
+          "Who else could be affected, and how might they see the situation?",
+          "What are two possible consequences of your approach?",
+          "Is there another response you would consider after thinking it through?"
+        ],
+        "closing_message": "There may be several reasonable ways to respond. Use these questions to explore your thinking; you do not need to match one of the listed options."
+      }
+    },
+    {
+      "id": "scenario_08",
+      "title": "The Difficult Decision",
+      "category": "decision_making",
+      "skill_tags": [
+        "responsibility",
+        "prioritisation",
+        "communication",
+        "consequence_awareness"
+      ],
+      "scenario": "You've promised your group that you'll finish your part of an important project tonight. However, your friends suddenly invite you to an event you've been looking forward to. You know that if you go, you probably won't finish your work on time.",
+      "question": "What would you do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Go to the event and complete the project at the last minute.",
+          "feedback": "Delaying your responsibility can create avoidable stress and affect your teammates. Before choosing, consider the deadline and the impact on others.",
+          "detailed_explanation": {
+            "understanding_the_response": "The invitation matters to you, and wanting to enjoy time with friends is reasonable. The conflict is that you already made a commitment and know the delay could affect others.",
+            "possible_consequences": [
+              "You may enjoy the event.",
+              "Your teammates may have less time to coordinate or may need to cover unfinished work."
+            ],
+            "alternative_approach": "Before deciding, check whether you can complete the agreed work earlier or discuss a realistic change with the group.",
+            "key_takeaway": "Personal priorities matter, and so do commitments other people are relying on."
+          }
+        },
+        {
+          "id": "B",
+          "text": "Decline the invitation and complete your agreed responsibility.",
+          "feedback": "You honour your commitment and recognise how your decision affects the group. This is a responsible option, although it is also worth communicating clearly with your friends.",
+          "detailed_explanation": {
+            "understanding_the_response": "Choosing to complete your agreed task honours the commitment you made. It may be the most straightforward option if the deadline is fixed and others depend on your contribution.",
+            "possible_consequences": [
+              "The group can plan around the work being completed.",
+              "You may miss an event you were looking forward to, so it is worth communicating that honestly with friends."
+            ],
+            "alternative_approach": "Finish the task in a manageable way and consider arranging another time with your friends.",
+            "key_takeaway": "Responsibility can involve trade-offs; acknowledging the trade-off helps you make a deliberate choice."
+          }
+        },
+        {
+          "id": "C",
+          "text": "Tell your group that you cannot finish your part and hope someone else does it.",
+          "feedback": "Communicating a difficulty is important, but simply transferring your responsibility to someone else may be unfair. Explain the situation and take part in finding a solution.",
+          "detailed_explanation": {
+            "understanding_the_response": "Telling the group early that you may not finish is better than leaving them surprised at the deadline. However, hoping someone else will take over does not address how the workload will be shared.",
+            "possible_consequences": [
+              "Your teammates may have more notice to adjust the plan.",
+              "They may feel unfairly burdened if you do not help find a solution."
+            ],
+            "alternative_approach": "Explain what you can realistically complete, ask what the group needs and agree on a fair adjustment if one is possible.",
+            "key_takeaway": "Communicating a problem is a first step; taking part in resolving it is also important."
+          }
+        },
+        {
+          "id": "D",
+          "text": "Explain your situation and see whether a realistic arrangement can be made without leaving your teammates stuck.",
+          "feedback": "You communicate honestly, consider alternatives and try to find a reasonable arrangement. This works best when you take responsibility for any revised commitment.",
+          "detailed_explanation": {
+            "understanding_the_response": "Explaining the conflict and looking for a realistic arrangement shows consideration for both your plans and the group. It works best when you remain accountable for what you agree to do.",
+            "possible_consequences": [
+              "The group may find a workable division or revised deadline.",
+              "The arrangement may not be possible if the deadline cannot change."
+            ],
+            "alternative_approach": "Be specific about what you can complete and by when. Do not promise more than you can realistically deliver.",
+            "key_takeaway": "Negotiation is useful when it is honest, timely and fair to everyone involved."
+          }
+        }
+      ],
+      "reflection_prompt": "How do you balance personal enjoyment with commitments to other people?",
+      "source": {
+        "name": "Social Decision Making/Social Problem Solving curriculum",
+        "url": "https://www.sdmproject.com/",
+        "basis": "Identifying goals, generating alternatives and considering consequences; original group-project scenario."
+      },
+      "alternative_perspectives": {
+        "title": "Explore another perspective",
+        "description": "The same situation can look different when one detail changes. Consider how that might affect your response.",
+        "perspectives": [
+          {
+            "id": "p1",
+            "change": "Your group says the deadline cannot move because the project is being submitted tonight.",
+            "prompt": "What realistic options remain, and what responsibility can you still take?"
+          },
+          {
+            "id": "p2",
+            "change": "Your part is already complete, but the group asks you to review the final work.",
+            "prompt": "How would you balance that new request with your personal plans?"
+          }
+        ]
+      },
+      "custom_response": {
+        "enabled": true,
+        "label": "I'd approach this differently",
+        "input_prompt": "Describe what you would do in this situation and why.",
+        "placeholder": "I would...",
+        "feedback_mode": "guided_reflection",
+        "disclaimer": "Your written response is not automatically scored or judged. These prompts help you examine your own reasoning.",
+        "reflection_questions": [
+          "What matters most to you in this situation?",
+          "What feelings, needs or assumptions might influence your response?",
+          "Who else could be affected, and how might they see the situation?",
+          "What are two possible consequences of your approach?",
+          "Is there another response you would consider after thinking it through?"
+        ],
+        "closing_message": "There may be several reasonable ways to respond. Use these questions to explore your thinking; you do not need to match one of the listed options."
+      }
+    },
+    {
+      "id": "scenario_09",
+      "title": "The Failed Attempt",
+      "category": "resilience",
+      "skill_tags": [
+        "resilience",
+        "learning_from_feedback",
+        "growth_mindset",
+        "goal_adjustment"
+      ],
+      "scenario": "You've prepared for an important examination, but your result is significantly lower than expected. You feel disappointed because you genuinely thought you were ready. Your next examination is approaching.",
+      "question": "What would you do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Conclude that you're simply not good at the subject.",
+          "feedback": "One result does not determine your long-term ability. It may tell you that your current preparation strategy needs adjustment, not that improvement is impossible.",
+          "detailed_explanation": {
+            "understanding_the_response": "A disappointing result can make it tempting to turn one outcome into a judgement about your ability. But a result reflects many things, including preparation methods, the topics tested and the conditions on that day.",
+            "possible_consequences": [
+              "You may protect yourself from further disappointment by lowering expectations.",
+              "You may overlook specific skills or study methods that could improve with practice."
+            ],
+            "alternative_approach": "Look at the paper or feedback and identify one topic or question type to work on next.",
+            "key_takeaway": "A result is information about one performance, not a complete description of you."
+          }
+        },
+        {
+          "id": "B",
+          "text": "Blame the difficulty of the paper and move on without reviewing it.",
+          "feedback": "The paper may genuinely have been difficult, but reviewing what you found challenging can still provide useful information for next time.",
+          "detailed_explanation": {
+            "understanding_the_response": "The paper may have been unusually difficult, and it is fair to consider that context. Moving on without reviewing anything, though, means you may miss information that could help you prepare differently.",
+            "possible_consequences": [
+              "You may avoid dwelling on a disappointing result.",
+              "The same gaps or ineffective strategies may remain for the next examination."
+            ],
+            "alternative_approach": "Review a few representative questions and separate issues you could control from factors outside your control.",
+            "key_takeaway": "You can acknowledge an unfair or difficult paper and still learn from your own experience."
+          }
+        },
+        {
+          "id": "C",
+          "text": "Review your mistakes, identify weak areas and adjust your preparation strategy.",
+          "feedback": "You treat the result as information that can guide your next attempt. Identifying specific gaps gives you something practical to work on.",
+          "detailed_explanation": {
+            "understanding_the_response": "Reviewing mistakes turns the result into specific information. Identifying patterns—such as misunderstood concepts, time management or careless errors—can help you choose a more useful next step.",
+            "possible_consequences": [
+              "You may find a clear area to practise.",
+              "Your next preparation plan can be based on evidence rather than only on how disappointed you feel."
+            ],
+            "alternative_approach": "Choose a small number of priorities, ask for clarification where needed and check whether your new strategy helps.",
+            "key_takeaway": "Learning from a setback means adjusting your approach, not blaming yourself for everything."
+          }
+        },
+        {
+          "id": "D",
+          "text": "Stop trying to achieve high marks because the effort doesn't seem worthwhile.",
+          "feedback": "It is understandable to feel disappointed, but one setback does not have to decide your future goals. You can take a break, reconsider your approach and choose a manageable next step.",
+          "detailed_explanation": {
+            "understanding_the_response": "Feeling that effort has not paid off can be discouraging. Taking a pause or reconsidering a goal can be reasonable; deciding immediately that further effort is pointless may close off options before you have reviewed what happened.",
+            "possible_consequences": [
+              "You may get temporary distance from the disappointment.",
+              "You may miss a chance to change your strategy or seek support."
+            ],
+            "alternative_approach": "Give yourself time to process the result, then decide on one realistic next step or whether your goal needs adjusting.",
+            "key_takeaway": "You are allowed to change a goal, but try to make that decision after reflection rather than only in the first wave of disappointment."
+          }
+        }
+      ],
+      "reflection_prompt": "When something doesn't go as planned, do you focus more on the result or what you can learn from it?",
+      "source": {
+        "name": "CASEL Framework for Systemic SEL",
+        "url": "https://casel.org/fundamentals-of-sel/",
+        "basis": "Self-efficacy, goal-directed behaviour and self-management; original academic setback scenario. This is not a validated growth-mindset assessment."
+      },
+      "alternative_perspectives": {
+        "title": "Explore another perspective",
+        "description": "The same situation can look different when one detail changes. Consider how that might affect your response.",
+        "perspectives": [
+          {
+            "id": "p1",
+            "change": "You discover that several questions covered topics that were not included in the study guide.",
+            "prompt": "How would you separate what was outside your control from what you can do next?"
+          },
+          {
+            "id": "p2",
+            "change": "A teacher offers to review your mistakes with you.",
+            "prompt": "What questions would help you turn that conversation into a useful study plan?"
+          }
+        ]
+      },
+      "custom_response": {
+        "enabled": true,
+        "label": "I'd approach this differently",
+        "input_prompt": "Describe what you would do in this situation and why.",
+        "placeholder": "I would...",
+        "feedback_mode": "guided_reflection",
+        "disclaimer": "Your written response is not automatically scored or judged. These prompts help you examine your own reasoning.",
+        "reflection_questions": [
+          "What matters most to you in this situation?",
+          "What feelings, needs or assumptions might influence your response?",
+          "Who else could be affected, and how might they see the situation?",
+          "What are two possible consequences of your approach?",
+          "Is there another response you would consider after thinking it through?"
+        ],
+        "closing_message": "There may be several reasonable ways to respond. Use these questions to explore your thinking; you do not need to match one of the listed options."
+      }
+    },
+    {
+      "id": "scenario_10",
+      "title": "The Unfamiliar Challenge",
+      "category": "resilience",
+      "skill_tags": [
+        "self_efficacy",
+        "confidence",
+        "goal_setting",
+        "gradual_practice"
+      ],
+      "scenario": "Your college announces an opportunity to participate in a presentation competition. You've always wanted to try something like this, but you've never spoken in front of a large audience. You worry that you might make mistakes or embarrass yourself.",
+      "question": "What would you do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Avoid participating because you don't have enough experience.",
+          "feedback": "Lack of experience does not necessarily mean lack of ability. You can decide not to participate, but consider whether the decision reflects your priorities or only your fear of making mistakes.",
+          "detailed_explanation": {
+            "understanding_the_response": "Choosing not to participate is allowed; not every opportunity has to be taken. It may be useful, though, to notice whether the decision comes from your priorities or mainly from worry about making mistakes.",
+            "possible_consequences": [
+              "You may avoid an experience that feels uncomfortable right now.",
+              "You may also miss an opportunity you genuinely wanted to explore."
+            ],
+            "alternative_approach": "Consider a smaller role, practising with a few people or attending the event before deciding whether to participate next time.",
+            "key_takeaway": "You can choose your challenges; confidence does not require saying yes to everything."
+          }
+        },
+        {
+          "id": "B",
+          "text": "Participate immediately without preparing.",
+          "feedback": "Being willing to try is valuable, but preparation can help you communicate your ideas and manage uncertainty. Confidence and preparation can work together.",
+          "detailed_explanation": {
+            "understanding_the_response": "Being willing to try without waiting for perfect confidence can be valuable. Going in without preparation, however, may make the experience harder than it needs to be.",
+            "possible_consequences": [
+              "You may learn by taking part directly.",
+              "You may feel less prepared to organise your ideas or respond to questions."
+            ],
+            "alternative_approach": "Set aside time to outline your main points and practise once or twice, even if the preparation is brief.",
+            "key_takeaway": "Courage and preparation can support each other."
+          }
+        },
+        {
+          "id": "C",
+          "text": "Prepare gradually, practise with a small audience and participate when you're ready.",
+          "feedback": "You recognise your uncertainty and take manageable steps toward your goal. Practising in a lower-pressure setting can help you build familiarity before the event.",
+          "detailed_explanation": {
+            "understanding_the_response": "Breaking the challenge into smaller steps gives you a way to practise while respecting your current comfort level. A small audience can help you become familiar with the material and the act of presenting.",
+            "possible_consequences": [
+              "You may identify which parts feel comfortable and which need more practice.",
+              "You can make a more informed decision about participating when the event approaches."
+            ],
+            "alternative_approach": "Set a clear practice goal and ask someone you trust for specific, constructive feedback.",
+            "key_takeaway": "Confidence can grow through experience; it does not have to arrive before you begin."
+          }
+        },
+        {
+          "id": "D",
+          "text": "Ask someone else to participate on your behalf.",
+          "feedback": "Delegating may be reasonable if the opportunity is not right for you, but if you genuinely want to develop presentation skills, consider whether there is a smaller way to take part yourself.",
+          "detailed_explanation": {
+            "understanding_the_response": "Asking someone else to take part may be sensible if the opportunity is not right for you or the team has another plan. If you personally want to build presentation skills, though, delegating every opportunity may not meet that goal.",
+            "possible_consequences": [
+              "The team may still be represented.",
+              "You may not get the practice you were hoping to gain."
+            ],
+            "alternative_approach": "Consider contributing in a smaller way, such as preparing slides, introducing a section or practising a short part.",
+            "key_takeaway": "There are different ways to participate; choose one that matches what you want to learn."
+          }
+        }
+      ],
+      "reflection_prompt": "What is one thing you would like to attempt but have been avoiding because it feels unfamiliar?",
+      "source": {
+        "name": "CASEL Framework for Systemic SEL",
+        "url": "https://casel.org/fundamentals-of-sel/",
+        "basis": "Self-efficacy, motivation, goal-setting and self-management; original public-speaking scenario."
+      },
+      "alternative_perspectives": {
+        "title": "Explore another perspective",
+        "description": "The same situation can look different when one detail changes. Consider how that might affect your response.",
+        "perspectives": [
+          {
+            "id": "p1",
+            "change": "You can present with a partner rather than alone.",
+            "prompt": "Would sharing the presentation make the opportunity feel more manageable? What role would you choose?"
+          },
+          {
+            "id": "p2",
+            "change": "You have only one day to prepare.",
+            "prompt": "What focused preparation would be realistic, and what expectations would you set for yourself?"
+          }
+        ]
+      },
+      "custom_response": {
+        "enabled": true,
+        "label": "I'd approach this differently",
+        "input_prompt": "Describe what you would do in this situation and why.",
+        "placeholder": "I would...",
+        "feedback_mode": "guided_reflection",
+        "disclaimer": "Your written response is not automatically scored or judged. These prompts help you examine your own reasoning.",
+        "reflection_questions": [
+          "What matters most to you in this situation?",
+          "What feelings, needs or assumptions might influence your response?",
+          "Who else could be affected, and how might they see the situation?",
+          "What are two possible consequences of your approach?",
+          "Is there another response you would consider after thinking it through?"
+        ],
+        "closing_message": "There may be several reasonable ways to respond. Use these questions to explore your thinking; you do not need to match one of the listed options."
+      }
+    }
+  ],
+  "design_rules": {
+    "no_correct_or_wrong_labels": true,
+    "no_universal_answer_key": true,
+    "no_answer_scoring": true,
+    "feedback_tone": "neutral, constructive, non-judgmental and possibility-based",
+    "custom_response": "Do not infer intent or evaluate free text automatically. Save it only if the user chooses to submit it, then show the guided reflection questions.",
+    "detailed_explanation": "Show only when the user selects the See detailed explanation control.",
+    "alternative_perspectives": "Optional developer-authored scenario variations; they do not change or score the original answer.",
+    "progress_tracking": "Track participation, scenario completion, selected option or custom response, and optional reflection completion. Do not present these as validated measures of emotional health or psychological ability.",
+    "extensibility": "Add a new object to the scenarios array using the same fields and unique ID. The interface should render scenarios from data, not from hardcoded scenario-specific components."
+  },
+  "custom_response_flow": {
+    "step_1": "User chooses I'd approach this differently.",
+    "step_2": "Show a text area and allow the user to submit their own approach.",
+    "step_3": "Show the standard guided reflection questions from that scenario.",
+    "step_4": "Offer optional alternative perspectives and a final reflection.",
+    "step_5": "Save the response and completion metadata using the shared data manager."
+  },
+  "scenario_authoring_schema": {
+    "required_fields": [
+      "id",
+      "title",
+      "category",
+      "skill_tags",
+      "scenario",
+      "question",
+      "options",
+      "reflection_prompt",
+      "source",
+      "alternative_perspectives",
+      "custom_response"
+    ],
+    "option_required_fields": [
+      "id",
+      "text",
+      "feedback",
+      "detailed_explanation"
+    ],
+    "detailed_explanation_required_fields": [
+      "understanding_the_response",
+      "possible_consequences",
+      "alternative_approach",
+      "key_takeaway"
+    ],
+    "option_count_recommendation": 4,
+    "note": "Use unique IDs. New scenarios should follow this schema; missing optional media should not break rendering."
+  }
+}
