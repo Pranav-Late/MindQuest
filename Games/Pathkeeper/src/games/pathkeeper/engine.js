@@ -374,6 +374,13 @@ export class PathkeeperEngine {
 
     if (!this._sessionSaved && this.state.sessionId) {
       this._sessionSaved = true;
+      const hasRealPlay = this.state.totalSelections > 0;
+      const normalizedScore = hasRealPlay
+        ? Math.max(0, Math.min(100, Math.round(
+            this.state.accuracy * 0.65 + Math.min(35, this.state.highestRoundCompleted * 8)
+          )))
+        : 0;
+
       const saveResult = this.dataManager.saveSession({
         sessionId: this.state.sessionId,
         gameId: GAME_ID,
@@ -393,11 +400,46 @@ export class PathkeeperEngine {
           branchingRoundsCompleted: this.state.branchingRoundsCompleted,
           maxRouteLength: this.state.maxRouteLength,
           gridSize: this.state.gridSize,
+          normalizedScore,
         },
       });
 
       this.state.isNewBest = saveResult.isNewBest;
       this.state.personalBest = saveResult.personalBest;
+      this.state.normalizedScore = normalizedScore;
+
+      // Only emit mq:gameComplete to parent shell if the player genuinely played at least one step
+      if (
+        hasRealPlay &&
+        typeof window !== 'undefined' &&
+        window.parent &&
+        window.parent !== window
+      ) {
+        try {
+          window.parent.postMessage(
+            {
+              type: 'mq:gameComplete',
+              payload: {
+                result: {
+                  gameId: GAME_ID,
+                  roundId: this.state.sessionId,
+                  hasScoring: true,
+                  score: normalizedScore,
+                  rawScore: this.state.score,
+                  accuracy: Math.max(0, Math.min(100, Math.round(this.state.accuracy))),
+                  completionTimeMs,
+                  difficulty: this.state.difficulty,
+                  roundsCompleted: this.state.highestRoundCompleted,
+                  completedAt: new Date(nowMs).toISOString(),
+                },
+              },
+            },
+            window.location.origin
+          );
+        } catch {
+          // Ignore cross-origin frame restriction errors
+        }
+      }
     }
 
     this._emit();

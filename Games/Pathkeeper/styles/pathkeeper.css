@@ -593,3 +593,15 @@
     padding: 16px 12px;
   }
 }
+
+/* Interactive micro-polish (respects reduced motion) */
+.pk-cell { transition: transform 140ms cubic-bezier(.2,.9,.3,1.2), box-shadow 180ms ease, background 180ms ease; }
+.pk-cell:not(:disabled):hover { transform: scale(1.06); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.45); }
+.pk-cell:not(:disabled):active { transform: scale(0.92); }
+.pk-cell.is-selected, .pk-cell.is-selected-branch { animation: pk-pop 220ms cubic-bezier(.2,.9,.3,1.3); }
+.pk-cell.is-wrong { animation: pk-shake 320ms ease; }
+@keyframes pk-pop { 0% { transform: scale(0.84); } 60% { transform: scale(1.09); } 100% { transform: scale(1); } }
+@keyframes pk-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@media (prefers-reduced-motion: reduce) {
+  .pk-cell, .pk-cell.is-selected, .pk-cell.is-selected-branch, .pk-cell.is-wrong { animation: none !important; transition: none !important; }
+}

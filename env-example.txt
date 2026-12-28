@@ -1,2 +1,9 @@
-GEMINI_API_KEY=paste_your_key_here
-GEMINI_MODEL=gemini-3.8-flash
+# MindQuest optional AI backend config
+# Set EITHER GROQ_API_KEY or GEMINI_API_KEY (Groq takes priority if both are set).
+GROQ_API_KEY=
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-2.5-flash
+
+# Optional cross-instance rate limiting for Vercel serverless (Upstash Redis REST)
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=

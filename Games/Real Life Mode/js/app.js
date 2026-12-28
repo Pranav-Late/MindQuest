@@ -22,6 +22,9 @@ import {
   renderScenarioPresentation
 } from './components.js';
 import { pickRandom } from './utils.js';
+import { startStoryAutoplay } from './story-scenes.js';
+
+let stopActiveStory = () => {};
 
 const rootEl = document.getElementById('app-root');
 const navHomeEl = document.getElementById('nav-home');
@@ -95,12 +98,43 @@ function completeSession() {
     state.session.completed_at = new Date().toISOString();
   }
   persistActiveSession();
+
+  // Notify parent MindQuest shell (strictly unscored — no points/accuracy/rank!)
+  if (typeof window !== 'undefined' && window.parent && window.parent !== window) {
+    try {
+      window.parent.postMessage(
+        {
+          type: 'mq:gameComplete',
+          payload: {
+            result: {
+              gameId: 'real_life_mode',
+              roundId: state.session.session_id || `rl_${Date.now()}`,
+              hasScoring: false,
+              score: null,
+              accuracy: null,
+              completed: true,
+              completionTimeMs: Math.max(0, (Number(state.session.time_taken_seconds) || 0) * 1000),
+              scenarioTitle: state.currentScenario?.title || 'Scenario completed',
+              reflectionCompleted: Boolean(state.session.reflection_completed),
+              completedAt: state.session.completed_at,
+            },
+          },
+        },
+        window.location.origin
+      );
+    } catch {
+      // Standalone mode or restricted frame
+    }
+  }
+
   state.view = 'complete';
   render();
   scrollTopSmooth();
 }
 
 function render() {
+  stopActiveStory();
+  stopActiveStory = () => {};
   updateNavActive();
 
   switch (state.view) {
@@ -119,6 +153,7 @@ function render() {
 
     case 'scenario':
       rootEl.innerHTML = renderScenarioPresentation(state.currentScenario, state.session);
+      stopActiveStory = startStoryAutoplay(rootEl, state.currentScenario);
       break;
 
     case 'feedback':

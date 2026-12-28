@@ -340,3 +340,13 @@
     gap: 0.2rem;
   }
 }
+
+/* Interactive micro-polish (respects reduced motion) */
+.ss-cell { transition: transform 130ms cubic-bezier(.2,.9,.3,1.3), background 150ms ease, box-shadow 150ms ease; }
+.ss-cell:hover { transform: scale(1.08); z-index: 2; }
+.ss-cell:active { transform: scale(0.9); }
+.ss-cell.is-selected { animation: sig-pop 200ms cubic-bezier(.2,.9,.3,1.3); }
+@keyframes sig-pop { 0% { transform: scale(0.82); } 60% { transform: scale(1.1); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .ss-cell, .ss-cell.is-selected { animation: none !important; transition: none !important; }
+}

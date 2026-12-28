@@ -5,6 +5,7 @@
  */
 
 import { escapeHtml, formatDateShort, formatLabel, getCategoryMeta, safeUrl } from './utils.js';
+import { renderStoryPlayerHtml, renderReactionSceneHtml, renderPerspectiveSceneHtml } from './story-scenes.js';
 
 function renderSourceNote(source) {
   if (!source || (!source.name && !source.basis)) return '';
@@ -195,9 +196,14 @@ export function renderScenarioPresentation(scenario, session) {
 
         <h1 class="mq-heading">${escapeHtml(scenario.title)}</h1>
 
-        <div class="mq-scenario-box">
-          ${escapeHtml(scenario.scenario)}
-        </div>
+        ${renderStoryPlayerHtml(scenario, 0)}
+
+        <details class="rls-readmore">
+          <summary>Read short text summary</summary>
+          <div class="mq-scenario-box" style="margin-top:8px;">
+            ${escapeHtml(scenario.scenario)}
+          </div>
+        </details>
 
         <p class="mq-question">${escapeHtml(scenario.question)}</p>
 
@@ -232,6 +238,8 @@ export function renderQuickFeedback(scenario, option, session) {
         </div>
 
         <h1 class="mq-heading">${escapeHtml(scenario.title)}</h1>
+
+        ${renderReactionSceneHtml(scenario, option)}
 
         <div class="mq-selected-summary">
           <div class="mq-eyebrow" style="margin-bottom: 4px;">Your response</div>
@@ -498,6 +506,8 @@ export function renderGuidedReflection(scenario, session) {
 
         <h1 class="mq-heading">${escapeHtml(scenario.title)}</h1>
 
+        ${renderReactionSceneHtml(scenario, { id: 'custom', text: session.custom_response || '', feedback: '' })}
+
         <div class="mq-selected-summary">
           <div class="mq-eyebrow" style="margin-bottom: 4px;">Your written response</div>
           <p class="mq-body" style="color: var(--mq-text); white-space: pre-wrap;">${escapeHtml(session.custom_response || '')}</p>
@@ -600,6 +610,9 @@ export function renderAlternativePerspectives(scenario, openIds, returnLabel = '
 
         <h1 class="mq-heading">${escapeHtml(block.title)}</h1>
         <p class="mq-body">${escapeHtml(block.description)}</p>
+
+        ${renderPerspectiveSceneHtml(scenario)}
+
         <p class="mq-disclaimer">
           Exploring these variations does not change or judge your original choice.
         </p>

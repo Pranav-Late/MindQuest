@@ -1024,3 +1024,119 @@ summary:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Interactive Animated Story Stage (Phase 2.5) */
+.rls-stage {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: #0f172a;
+  margin: 14px 0 18px;
+}
+.rls-viewport { width: 100%; background: #0f172a; }
+.rls-svg { width: 100%; height: auto; display: block; }
+.rls-caption-bar {
+  padding: 12px 14px;
+  background: rgba(15, 23, 42, 0.92);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rls-caption { margin: 0; font-size: 0.96rem; font-weight: 600; color: #f1f5f9; line-height: 1.4; }
+.rls-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.rls-dots { display: flex; gap: 6px; }
+.rls-dot {
+  width: 24px;
+  height: 8px;
+  border-radius: 99px;
+  border: 0;
+  padding: 0;
+  background: rgba(148, 163, 184, 0.35);
+  cursor: pointer;
+  transition: width 220ms ease, background 220ms ease;
+}
+.rls-dot.is-active { width: 36px; background: #2dd4bf; }
+
+/* Comic / Story progress strip + playback buttons + collapsible text */
+.rls-progress-strip {
+  display: flex;
+  gap: 5px;
+  padding: 10px 12px 0;
+  background: #0f172a;
+}
+.rls-seg {
+  flex: 1;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(148, 163, 184, 0.28);
+  transition: background 240ms ease;
+}
+.rls-seg.is-filled { background: #2dd4bf; }
+.rls-ctrl-btn {
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(30, 41, 59, 0.85);
+  color: #f8fafc;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.rls-ctrl-btn.is-main {
+  background: #2f9e8f;
+  border-color: #5eead4;
+}
+.rls-step-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #94a3b8;
+}
+.rls-talking {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: rls-talk-bounce 0.85s ease-in-out infinite;
+}
+.rls-arm-talk {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: rls-arm-talk 0.9s ease-in-out infinite;
+}
+.rls-readmore {
+  margin: 0 0 14px;
+  border-radius: 12px;
+  background: rgba(148, 163, 184, 0.08);
+  padding: 8px 12px;
+}
+.rls-readmore summary {
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+@keyframes rls-talk-bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px) scale(1.02); } }
+@keyframes rls-arm-talk { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(-28deg); } }
+
+.rls-breathe { transform-box: fill-box; transform-origin: center bottom; animation: rls-breathe 3.6s ease-in-out infinite; }
+.rls-arm-wave { transform-box: fill-box; transform-origin: center top; animation: rls-wave 1.8s ease-in-out infinite; }
+.rls-eyes { transform-box: fill-box; transform-origin: center; animation: rls-blink 4.6s infinite; }
+.rls-bubble { animation: rls-pop 380ms cubic-bezier(.2,.9,.3,1.2) both; transform-box: fill-box; transform-origin: center bottom; }
+.rls-pulse { animation: rls-pulse 2.2s ease-in-out infinite; }
+.rls-float { animation: rls-float 3s ease-in-out infinite; }
+.rls-tear, .rls-sweat { animation: rls-drop 2.2s ease-in infinite; }
+.rls-spin-slow { transform-box: view-box; transform-origin: 180px 54px; animation: rls-spin 10s linear infinite; }
+
+@keyframes rls-breathe { 0%,100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(-2px) scaleY(1.02); } }
+@keyframes rls-wave { 0%,100% { transform: rotate(-10deg); } 50% { transform: rotate(-38deg); } }
+@keyframes rls-blink { 0%,94%,100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+@keyframes rls-pop { from { opacity: 0; transform: scale(0.85) translateY(6px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes rls-pulse { 0%,100% { opacity: 0.7; } 50% { opacity: 1; } }
+@keyframes rls-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes rls-drop { 0% { opacity: 0; transform: translateY(-2px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(10px); } }
+@keyframes rls-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rls-breathe, .rls-arm-wave, .rls-eyes, .rls-bubble, .rls-pulse, .rls-float, .rls-tear, .rls-sweat, .rls-spin-slow {
+    animation: none !important;
+  }
+}

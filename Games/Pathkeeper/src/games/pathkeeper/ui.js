@@ -13,9 +13,33 @@ function formatDuration(ms) {
 }
 
 export function mountPathkeeper(rootElement, { dataManager } = {}) {
+  const urlDiff = typeof window !== 'undefined'
+    ? new URLSearchParams(window.location.search).get('difficulty')
+    : null;
   const engine = new PathkeeperEngine({ dataManager });
+  if (urlDiff && DIFFICULTIES[urlDiff]) {
+    engine.setDifficulty(urlDiff);
+  }
   let liveTimerInterval = null;
   let lastPhase = null;
+  let audioCtx = null;
+
+  function playTone(freq, ms = 65) {
+    try {
+      if (localStorage.getItem('mindquest_sound_muted_v1') === '1') return;
+      if (matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+      audioCtx ||= new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.value = freq;
+      gain.gain.value = 0.045;
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + ms / 1000);
+    } catch {}
+  }
 
   function stopLiveTimer() {
     if (liveTimerInterval !== null) {
@@ -231,6 +255,9 @@ export function mountPathkeeper(rootElement, { dataManager } = {}) {
               <span class="pk-stat-label">Time</span>
               <span class="pk-stat-value" data-live-timer>${formatDuration(elapsedNow)}</span>
             </div>
+            <button type="button" class="mq-btn mq-btn-ghost" data-action="toggle-mute" aria-label="Toggle sound">
+              ${(typeof localStorage !== 'undefined' && localStorage.getItem('mindquest_sound_muted_v1') === '1') ? '🔇' : '🔊'}
+            </button>
             <button type="button" class="mq-btn mq-btn-ghost" data-action="end-run">
               End Run
             </button>
@@ -269,6 +296,12 @@ export function mountPathkeeper(rootElement, { dataManager } = {}) {
       </div>
     `;
 
+    rootElement.querySelector('[data-action="toggle-mute"]')?.addEventListener('click', (e) => {
+      const muted = localStorage.getItem('mindquest_sound_muted_v1') === '1';
+      localStorage.setItem('mindquest_sound_muted_v1', muted ? '0' : '1');
+      e.currentTarget.textContent = muted ? '🔊' : '🔇';
+    });
+
     rootElement.querySelector('[data-action="end-run"]')?.addEventListener('click', () => {
       engine.endRun('ended');
     });
@@ -278,7 +311,13 @@ export function mountPathkeeper(rootElement, { dataManager } = {}) {
         cellBtn.addEventListener('click', () => {
           const row = Number(cellBtn.dataset.row);
           const col = Number(cellBtn.dataset.col);
+          const beforeCorrect = engine.getState().totalCorrectSelections;
           engine.selectCell(row, col);
+          if (engine.getState().totalCorrectSelections > beforeCorrect) {
+            playTone(460 + Math.min(260, engine.getState().playerSelections.length * 35), 65);
+          } else if (engine.getState().feedback?.type === 'error') {
+            playTone(210, 140);
+          }
         });
       });
     }
@@ -315,16 +354,16 @@ export function mountPathkeeper(rootElement, { dataManager } = {}) {
 
           <div class="pk-results-grid">
             <div class="pk-result-tile">
+              <div class="pk-result-label">Normalized Score</div>
+              <div class="pk-result-value">${state.normalizedScore ?? 0}/100</div>
+            </div>
+            <div class="pk-result-tile">
               <div class="pk-result-label">Highest Round</div>
               <div class="pk-result-value">${state.highestRoundCompleted}</div>
             </div>
             <div class="pk-result-tile">
               <div class="pk-result-label">Correct Challenges</div>
               <div class="pk-result-value">${state.totalCorrectChallenges}</div>
-            </div>
-            <div class="pk-result-tile">
-              <div class="pk-result-label">Incorrect Attempts</div>
-              <div class="pk-result-value">${state.totalIncorrectAttempts}</div>
             </div>
             <div class="pk-result-tile">
               <div class="pk-result-label">Accuracy</div>
@@ -335,10 +374,16 @@ export function mountPathkeeper(rootElement, { dataManager } = {}) {
               <div class="pk-result-value">${formatDuration(state.completionTimeMs)}</div>
             </div>
             <div class="pk-result-tile">
-              <div class="pk-result-label">Final Score</div>
+              <div class="pk-result-label">Raw Points</div>
               <div class="pk-result-value">${state.score}</div>
             </div>
           </div>
+
+          <p class="pk-subtitle" style="text-align:center;margin:10px 0 14px;">
+            ${state.highestRoundCompleted > 0
+              ? `Nice focus! You cleared ${state.highestRoundCompleted} round(s) with ${state.accuracy}% step accuracy.`
+              : 'Every run builds familiarity — try watching the corner turns first on your next round.'}
+          </p>
 
           ${pbHtml}
 

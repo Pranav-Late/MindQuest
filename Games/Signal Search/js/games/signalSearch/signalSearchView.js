@@ -17,9 +17,31 @@ function formatTimer(ms) {
 }
 
 export function renderSignalSearchView(mount, onNavigate) {
+  let audioCtx = null;
+  function playTone(freq, ms = 70) {
+    try {
+      if (localStorage.getItem('mindquest_sound_muted_v1') === '1') return;
+      if (matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+      audioCtx ||= new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.value = 0.04;
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + ms / 1000);
+    } catch {}
+  }
+
+  const urlParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+  const reqDiff = urlParams?.get('difficulty');
+  const suggestedStartLevel = reqDiff === 'hard' ? 3 : reqDiff === 'medium' ? 2 : 1;
+
   const state = {
     phase: 'intro', // 'intro' | 'playing' | 'round-result' | 'summary'
-    currentLevel: 1,
+    currentLevel: suggestedStartLevel,
     round: null,
     selectedIndices: new Set(),
     roundStartMs: 0,
@@ -29,6 +51,9 @@ export function renderSignalSearchView(mount, onNavigate) {
     lastEvaluation: null,
     roundHistory: [],
     sessionSaved: false,
+    sessionRunId: `sig_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+    combo: 0,
+    bestCombo: 0,
   };
 
   function stopTimer() {
@@ -55,6 +80,9 @@ export function renderSignalSearchView(mount, onNavigate) {
     state.currentLevel = startLevel;
     state.roundHistory = [];
     state.sessionSaved = false;
+    state.sessionRunId = `sig_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    state.combo = 0;
+    state.bestCombo = 0;
     beginLevel(startLevel);
   }
 
@@ -75,7 +103,48 @@ export function renderSignalSearchView(mount, onNavigate) {
     const evaluation = evaluateRound(state.round, [...state.selectedIndices], state.elapsedMs);
     state.lastEvaluation = evaluation;
     state.roundHistory.push(evaluation);
+    if (evaluation.accuracy >= 80) {
+      state.combo += 1;
+      state.bestCombo = Math.max(state.bestCombo, state.combo);
+      playTone(540 + Math.min(200, state.combo * 40), 120);
+    } else {
+      state.combo = 0;
+      playTone(260, 140);
+    }
     state.phase = 'round-result';
+
+    // Always emit honest single-round completion so even a 1-round quick quest counts!
+    if (
+      typeof window !== 'undefined' &&
+      window.parent &&
+      window.parent !== window
+    ) {
+      const normalizedScore = Math.max(0, Math.min(100, Math.round(evaluation.accuracy * 0.8 + Math.min(20, evaluation.level * 4))));
+      try {
+        window.parent.postMessage(
+          {
+            type: 'mq:gameComplete',
+            payload: {
+              result: {
+                gameId: 'signal-search',
+                roundId: `${state.sessionRunId}_L${evaluation.level}`,
+                hasScoring: true,
+                score: normalizedScore,
+                rawScore: evaluation.score,
+                accuracy: Math.max(0, Math.min(100, Math.round(evaluation.accuracy))),
+                completionTimeMs: evaluation.completionTimeMs,
+                difficulty: `level-${evaluation.level}`,
+                roundsCompleted: 1,
+                completedAt: new Date().toISOString(),
+              },
+            },
+          },
+          window.location.origin
+        );
+      } catch {
+        // Standalone mode or cross-origin restriction
+      }
+    }
 
     if (state.currentLevel >= LEVEL_CONFIGS.length) {
       persistSession('completed');
@@ -153,12 +222,14 @@ export function renderSignalSearchView(mount, onNavigate) {
         <div class="ss-level-list">${levelsHtml}</div>
 
         <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
-          <button type="button" class="mq-btn mq-btn-primary" id="ss-start-btn">Start Level 1</button>
+          <button type="button" class="mq-btn mq-btn-primary" id="ss-start-btn">Start Level ${suggestedStartLevel}</button>
+          ${suggestedStartLevel > 1 ? '<button type="button" class="mq-btn mq-btn-secondary" id="ss-start-easy-btn">Warm up (Level 1)</button>' : ''}
         </div>
       </div>
     `;
 
-    mount.querySelector('#ss-start-btn').addEventListener('click', () => startRun(1));
+    mount.querySelector('#ss-start-btn').addEventListener('click', () => startRun(suggestedStartLevel));
+    mount.querySelector('#ss-start-easy-btn')?.addEventListener('click', () => startRun(1));
   }
 
   function renderTargetShowcase(round) {
@@ -274,7 +345,10 @@ export function renderSignalSearchView(mount, onNavigate) {
                       <span class="ss-legend-item"><span class="ss-legend-dot false-alarm"></span>Incorrect</span>
                       <span class="ss-legend-item"><span class="ss-legend-dot missed"></span>Missed Target</span>
                     </div>`
-                  : `<button type="button" class="mq-btn mq-btn-ghost" id="ss-toggle-timer-btn">
+                  : `<button type="button" class="mq-btn mq-btn-ghost" id="ss-mute-btn" aria-label="Toggle sound">
+                      ${(typeof localStorage !== 'undefined' && localStorage.getItem('mindquest_sound_muted_v1') === '1') ? '🔇 Sound Off' : '🔊 Sound On'}
+                    </button>
+                    <button type="button" class="mq-btn mq-btn-ghost" id="ss-toggle-timer-btn">
                       ${state.showTimer ? 'Hide Timer' : 'Show Timer'}
                     </button>
                     <button type="button" class="mq-btn mq-btn-ghost" id="ss-clear-sel-btn">
@@ -304,14 +378,23 @@ export function renderSignalSearchView(mount, onNavigate) {
             state.selectedIndices.delete(idx);
             cellBtn.classList.remove('is-selected');
             cellBtn.setAttribute('aria-pressed', 'false');
+            playTone(300, 40);
           } else {
             state.selectedIndices.add(idx);
             cellBtn.classList.add('is-selected');
             cellBtn.setAttribute('aria-pressed', 'true');
+            playTone(460, 45);
           }
           const countEl = mount.querySelector('#ss-selected-count');
           if (countEl) countEl.textContent = String(state.selectedIndices.size);
         });
+      });
+
+      mount.querySelector('#ss-mute-btn')?.addEventListener('click', () => {
+        const muted = localStorage.getItem('mindquest_sound_muted_v1') === '1';
+        localStorage.setItem('mindquest_sound_muted_v1', muted ? '0' : '1');
+        const btn = mount.querySelector('#ss-mute-btn');
+        if (btn) btn.textContent = muted ? '🔊 Sound On' : '🔇 Sound Off';
       });
 
       mount.querySelector('#ss-toggle-timer-btn').addEventListener('click', () => {
@@ -504,7 +587,13 @@ export function renderSignalSearchView(mount, onNavigate) {
     `;
 
     mount.querySelector('#ss-replay-all-btn').addEventListener('click', () => startRun(1));
-    mount.querySelector('#ss-view-progress-btn').addEventListener('click', () => onNavigate('#/progress'));
+    mount.querySelector('#ss-view-progress-btn').addEventListener('click', () => {
+      if (window.parent && window.parent !== window) {
+        window.parent.location.hash = '#/progress';
+      } else {
+        onNavigate('#/progress');
+      }
+    });
   }
 
   function render() {

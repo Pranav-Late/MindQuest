@@ -1093,6 +1093,346 @@
         ],
         "closing_message": "There may be several reasonable ways to respond. Use these questions to explore your thinking; you do not need to match one of the listed options."
       }
+    },
+    {
+      "id": "scenario_11",
+      "title": "Left Out of the Group Plan",
+      "category": "social_intelligence",
+      "skill_tags": [
+        "emotional_awareness",
+        "communication",
+        "boundaries",
+        "perspective_taking"
+      ],
+      "scenario": "While scrolling your phone on Saturday evening, you see a photo of your close friends hanging out together at a cafe. Nobody messaged you about the plan, and you feel a sudden sting of being left out.",
+      "question": "What would you do first?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Mute the group chat and pull away silently for a few days.",
+          "feedback": "Taking space can cool immediate hurt, though staying silent can sometimes leave you guessing about what actually happened.",
+          "detailed_explanation": {
+            "understanding_the_response": "Pulling back protects you from more discomfort right away.",
+            "possible_consequences": [
+              "Friends might not realize you felt hurt.",
+              "Assumptions can build up in the silence."
+            ],
+            "alternative_approach": "Take an hour to breathe, then send one calm check-in message when ready.",
+            "key_takeaway": "A short pause helps — long silence often grows misunderstandings."
+          }
+        },
+        {
+          "id": "B",
+          "text": "Post an annoyed message in the group chat right away.",
+          "feedback": "Speaking while stung shows you care, yet sharp messages often spark defensiveness instead of honesty.",
+          "detailed_explanation": {
+            "understanding_the_response": "When feeling excluded, venting immediately can feel like regaining control.",
+            "possible_consequences": [
+              "The group may react defensively.",
+              "The real reason may get buried under an argument."
+            ],
+            "alternative_approach": "Wait until the intensity drops, then message one trusted friend privately.",
+            "key_takeaway": "Timing matters as much as honesty."
+          }
+        },
+        {
+          "id": "C",
+          "text": "Send one friend a calm private message asking about it.",
+          "feedback": "Direct, calm curiosity opens space for an honest answer without escalating things publicly.",
+          "detailed_explanation": {
+            "understanding_the_response": "Checking in calmly separates facts from assumptions.",
+            "possible_consequences": [
+              "It may have been a spontaneous last-minute meetup.",
+              "Even if intentional, you get clarity to decide your boundaries."
+            ],
+            "alternative_approach": "Use an \"I feel\" sentence rather than accusing.",
+            "key_takeaway": "Asking privately often saves both trust and self-respect."
+          }
+        },
+        {
+          "id": "D",
+          "text": "Pause, do something comforting for yourself, and revisit tomorrow.",
+          "feedback": "Grounding yourself first lets you choose your response with a clear head instead of reacting from hurt.",
+          "detailed_explanation": {
+            "understanding_the_response": "Self-care steadies emotional spikes before difficult conversations.",
+            "possible_consequences": [
+              "You feel calmer and clearer.",
+              "You can decide thoughtfully whether to ask or move on."
+            ],
+            "alternative_approach": "Pair rest with one small step tomorrow so it does not linger.",
+            "key_takeaway": "Calm timing helps you respond instead of react."
+          }
+        }
+      ],
+      "reflection_prompt": "What else might explain the hangout besides someone trying to hurt you — and how would you want a friend to handle it if they felt left out?",
+      "alternative_perspectives": {
+        "title": "See it from another angle",
+        "description": "Plans often happen imperfectly.",
+        "perspectives": [
+          {
+            "id": "p1",
+            "change": "It was a spontaneous meetup while they were already nearby.",
+            "prompt": "How would your feelings shift if it was not planned in advance?"
+          },
+          {
+            "id": "p2",
+            "change": "They thought you were busy studying.",
+            "prompt": "Would letting them know your availability help next time?"
+          }
+        ]
+      },
+      "custom_response": {
+        "enabled": true,
+        "label": "I'd handle it differently",
+        "input_prompt": "How would you respond when feeling excluded?",
+        "placeholder": "I would...",
+        "disclaimer": "Not scored — purely for reflection.",
+        "reflection_questions": [
+          "How might the other person react?",
+          "Does this match how you want to be treated?"
+        ],
+        "closing_message": "Feeling left out hurts, and checking facts calmly protects your peace."
+      }
+    },
+    {
+      "id": "scenario_12",
+      "title": "Low Marks After Hard Work",
+      "category": "resilience",
+      "skill_tags": [
+        "self_compassion",
+        "growth_mindset",
+        "problem_solving",
+        "emotional_awareness"
+      ],
+      "scenario": "You revised every evening for a week and felt prepared. When the test paper comes back, the score is much lower than you hoped — 54/100.",
+      "question": "How would you respond?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Decide you are just bad at this subject and stop trying as hard.",
+          "feedback": "Disappointment makes big generalizations feel true, even though one score only captures one day and one method.",
+          "detailed_explanation": {
+            "understanding_the_response": "Pulling away reduces the fear of trying again and falling short.",
+            "possible_consequences": [
+              "Confidence dips further.",
+              "You miss discovering which small gaps caused the drop."
+            ],
+            "alternative_approach": "Treat the paper as feedback on strategy, not on your worth.",
+            "key_takeaway": "A score describes a moment, not your ability."
+          }
+        },
+        {
+          "id": "B",
+          "text": "Feel disappointed briefly, then check which 2–3 mistakes cost the most marks.",
+          "feedback": "Allowing the feeling while reviewing the errors turns sting into a specific, manageable next step.",
+          "detailed_explanation": {
+            "understanding_the_response": "Balancing emotion with curiosity builds steady resilience.",
+            "possible_consequences": [
+              "You spot patterns like misreading questions or time pressure.",
+              "Your next study plan becomes lighter and more effective."
+            ],
+            "alternative_approach": "Pick just one topic to practice first.",
+            "key_takeaway": "Specific review beats self-blame every time."
+          }
+        },
+        {
+          "id": "C",
+          "text": "Ask the teacher to walk through the paper with you.",
+          "feedback": "Reaching out takes courage and often reveals simple misunderstandings that are quick to fix.",
+          "detailed_explanation": {
+            "understanding_the_response": "Feedback from someone who saw your work saves hours of guessing.",
+            "possible_consequences": [
+              "You learn what graders actually look for.",
+              "You feel supported instead of stuck alone."
+            ],
+            "alternative_approach": "Bring 2 specific questions so the chat stays focused.",
+            "key_takeaway": "Asking for clarity is a strength, not a weakness."
+          }
+        }
+      ],
+      "reflection_prompt": "If a close friend studied hard and got 54/100, what would you say to them? Can you offer yourself the same tone?",
+      "alternative_perspectives": {
+        "title": "Look beyond the number",
+        "description": "Results reflect strategy, rest, and question style.",
+        "perspectives": [
+          {
+            "id": "p1",
+            "change": "The hardest marks were lost from rushing in the last 10 minutes.",
+            "prompt": "How does that change what you practice next?"
+          }
+        ]
+      },
+      "custom_response": {
+        "enabled": true,
+        "label": "I'd handle it differently",
+        "input_prompt": "What would you do after seeing the score?",
+        "placeholder": "I would...",
+        "disclaimer": "Not scored — purely for reflection.",
+        "reflection_questions": [
+          "What is one thing you still did well?"
+        ],
+        "closing_message": "Effort still matters — small adjustments carry you forward."
+      }
+    },
+    {
+      "id": "scenario_13",
+      "title": "Standing Your Ground Under Peer Pressure",
+      "category": "decision_making",
+      "skill_tags": [
+        "boundaries",
+        "self_respect",
+        "assertiveness",
+        "social_intelligence"
+      ],
+      "scenario": "A group of friends laughs and pushes you to join a risky prank they plan to film and post online. Everyone is looking at you, waiting for you to say yes.",
+      "question": "What would you do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Go along with it just so they do not tease you.",
+          "feedback": "Fitting in feels safer in the moment, yet acting against your comfort often leaves regret afterwards.",
+          "detailed_explanation": {
+            "understanding_the_response": "Group pressure pulls strongly toward belonging.",
+            "possible_consequences": [
+              "You may carry stress about the video spreading.",
+              "It gets harder to say no next time."
+            ],
+            "alternative_approach": "Practice one light, firm refusal line you can keep ready.",
+            "key_takeaway": "Short discomfort of saying no beats long regret."
+          }
+        },
+        {
+          "id": "B",
+          "text": "Use a casual, firm no: \"Not my thing — you guys have fun, I’m sitting this out.\"",
+          "feedback": "Staying calm and keeping it short protects your boundary without starting a lecture or fight.",
+          "detailed_explanation": {
+            "understanding_the_response": "Brief, confident boundaries are harder to push back on.",
+            "possible_consequences": [
+              "Some friends may tease briefly, then move on.",
+              "Others who felt unsure might feel relieved to opt out too."
+            ],
+            "alternative_approach": "Suggest a different fun activity if you want to keep the group together.",
+            "key_takeaway": "A calm \"no\" needs no long excuse."
+          }
+        },
+        {
+          "id": "C",
+          "text": "Step away to take a call or grab water so you have space to leave.",
+          "feedback": "Giving yourself a smooth exit is a practical real-world tool whenever a scene escalates fast.",
+          "detailed_explanation": {
+            "understanding_the_response": "Physical distance lowers pressure right away.",
+            "possible_consequences": [
+              "You stay safe and out of the clip.",
+              "You can talk privately with a trusted friend later."
+            ],
+            "alternative_approach": "Pair an exit with a clear check-in message if someone expects you.",
+            "key_takeaway": "Leaving an uncomfortable space is always allowed."
+          }
+        }
+      ],
+      "reflection_prompt": "What kind of friendships feel safest to be yourself in — and what makes saying \"no\" easier?",
+      "alternative_perspectives": {
+        "title": "Notice the quiet majority",
+        "description": "Often someone else in the group feels hesitant too.",
+        "perspectives": [
+          {
+            "id": "p1",
+            "change": "One other friend is silently hoping someone says no first.",
+            "prompt": "How does that affect how you view standing your ground?"
+          }
+        ]
+      },
+      "custom_response": {
+        "enabled": true,
+        "label": "I'd say something else",
+        "input_prompt": "Write the line you would use to stay true to yourself.",
+        "placeholder": "I would say...",
+        "disclaimer": "Not scored — purely for reflection.",
+        "reflection_questions": [
+          "Does this feel realistic to say out loud?"
+        ],
+        "closing_message": "You deserve friends who respect your boundaries."
+      }
+    },
+    {
+      "id": "scenario_14",
+      "title": "When Someone Else Wins",
+      "category": "emotional_awareness",
+      "skill_tags": [
+        "emotional_awareness",
+        "perspective_taking",
+        "self_compassion",
+        "resilience"
+      ],
+      "scenario": "Your classmate wins recognition for a competition you also trained hard for. Everyone is applauding, and alongside being happy for them, you notice a sharp pang of jealousy.",
+      "question": "How would you handle that feeling?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Quietly minimize their win so it hurts less.",
+          "feedback": "Comparison can tempt us to shrink someone else’s moment, though it rarely makes us feel genuinely better.",
+          "detailed_explanation": {
+            "understanding_the_response": "Jealousy often hides a wish to feel seen for your own effort.",
+            "possible_consequences": [
+              "Distance can grow between you and your classmate.",
+              "You lose a chance to learn from their process."
+            ],
+            "alternative_approach": "Name the wish behind the jealousy: \"I really want to grow at this too.\"",
+            "key_takeaway": "Their shine does not reduce your potential."
+          }
+        },
+        {
+          "id": "B",
+          "text": "Acknowledge the jealousy privately, congratulate them sincerely, and reflect on your goal.",
+          "feedback": "You can hold two feelings at once — disappointment for yourself and respect for someone else’s hard work.",
+          "detailed_explanation": {
+            "understanding_the_response": "Naming a tricky feeling without judging yourself lowers its grip.",
+            "possible_consequences": [
+              "Your relationship stays warm.",
+              "You turn envy into clear motivation."
+            ],
+            "alternative_approach": "Ask one curious question about how they prepared.",
+            "key_takeaway": "Two honest emotions can coexist at the same time."
+          }
+        },
+        {
+          "id": "C",
+          "text": "Take a short break to cool off before talking to anyone.",
+          "feedback": "Giving yourself breathing room helps you show up genuinely instead of forcing a fake smile.",
+          "detailed_explanation": {
+            "understanding_the_response": "Stepping back respects your emotional state while keeping kindness intact.",
+            "possible_consequences": [
+              "You return calmer and more authentic.",
+              "No impulsive remarks happen."
+            ],
+            "alternative_approach": "Write one thing you are proud of from your own effort.",
+            "key_takeaway": "Pausing lets you catch up to your feelings."
+          }
+        }
+      ],
+      "reflection_prompt": "What does this jealousy tell you that you genuinely care about building for yourself?",
+      "alternative_perspectives": {
+        "title": "Look at their unseen effort",
+        "description": "We usually see our struggle and their highlight.",
+        "perspectives": [
+          {
+            "id": "p1",
+            "change": "They also struggled privately and nearly quit last month.",
+            "prompt": "How does knowing that shift comparison into empathy?"
+          }
+        ]
+      },
+      "custom_response": {
+        "enabled": true,
+        "label": "I'd handle it differently",
+        "input_prompt": "How do you usually turn comparison into clarity?",
+        "placeholder": "I would...",
+        "disclaimer": "Not scored — purely for reflection.",
+        "reflection_questions": [
+          "What small step moves you closer to your own goal?"
+        ],
+        "closing_message": "Jealousy is human — it points toward what matters to you."
+      }
     }
   ],
   "design_rules": {

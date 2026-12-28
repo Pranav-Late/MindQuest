@@ -16,9 +16,32 @@ export function renderSceneShiftView(container) {
   const game = getGameById('scene_shift');
   const difficulties = Object.values(DIFFICULTY_CONFIGS);
 
+  const urlDiff = typeof window !== 'undefined'
+    ? new URLSearchParams(window.location.search).get('difficulty')
+    : null;
+  const initialDiff = urlDiff && DIFFICULTY_CONFIGS[urlDiff] ? urlDiff : 'easy';
+
+  let audioCtx = null;
+  function playTone(freq, ms = 90, type = 'sine') {
+    try {
+      if (localStorage.getItem('mindquest_sound_muted_v1') === '1') return;
+      if (matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+      audioCtx ||= new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.value = 0.05;
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + ms / 1000);
+    } catch {}
+  }
+
   const state = {
     phase: 'intro', // 'intro' | 'observing' | 'transition' | 'identifying' | 'feedback' | 'results'
-    difficulty: 'easy',
+    difficulty: initialDiff,
     roundIndex: 0,
     round: null,
     activeObjectId: null,
@@ -34,6 +57,8 @@ export function renderSceneShiftView(container) {
     previousBest: 0,
     hasPreviousRecords: false,
     isNewBest: false,
+    combo: 0,
+    bestCombo: 0,
   };
 
   let observeIntervalId = null;
@@ -65,6 +90,8 @@ export function renderSceneShiftView(container) {
     state.sessionSaved = false;
     state.savedSession = null;
     state.isNewBest = false;
+    state.combo = 0;
+    state.bestCombo = 0;
     startRound();
   }
 
@@ -160,6 +187,14 @@ export function renderSceneShiftView(container) {
 
     const evaluation = evaluateRound(state.round, state.selections);
     state.roundEvaluation = evaluation;
+    if (evaluation.isPerfect) {
+      state.combo += 1;
+      state.bestCombo = Math.max(state.bestCombo, state.combo);
+      playTone(520 + Math.min(220, state.combo * 45), 140, 'triangle');
+    } else {
+      state.combo = 0;
+      playTone(220, 180, 'sine');
+    }
     state.roundResults.push({
       roundNumber: state.roundIndex + 1,
       evaluation,
@@ -211,6 +246,43 @@ export function renderSceneShiftView(container) {
         roundsCompleted: highestRoundReached,
       });
       state.sessionSaved = true;
+
+      // Only notify parent MindQuest shell when at least 1 real round was submitted
+      if (
+        state.roundResults.length > 0 &&
+        typeof window !== 'undefined' &&
+        window.parent &&
+        window.parent !== window
+      ) {
+        const normalizedScore = Math.max(0, Math.min(100, Math.round(
+          overallAccuracy * 0.7 + Math.min(30, state.roundResults.filter((r) => r.evaluation.isPerfect).length * 10)
+        )));
+        try {
+          window.parent.postMessage(
+            {
+              type: 'mq:gameComplete',
+              payload: {
+                result: {
+                  gameId: game.id,
+                  roundId: state.savedSession?.sessionId || `ss_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+                  hasScoring: true,
+                  score: normalizedScore,
+                  rawScore: totalScore,
+                  accuracy: Math.max(0, Math.min(100, overallAccuracy)),
+                  completionTimeMs: state.totalActiveMs,
+                  difficulty: state.difficulty,
+                  roundsCompleted: highestRoundReached,
+                  bestCombo: state.bestCombo,
+                  completedAt: new Date().toISOString(),
+                },
+              },
+            },
+            window.location.origin
+          );
+        } catch {
+          // Ignore cross-origin frame restriction errors
+        }
+      }
     }
 
     render();
@@ -242,11 +314,16 @@ export function renderSceneShiftView(container) {
             <span class="mq-hud-value">${currentScore}</span>
           </div>
           <div class="mq-hud-item">
+            <span class="mq-hud-label">Streak</span>
+            <span class="mq-hud-value">${state.combo > 0 ? `🔥 ${state.combo}` : '—'}</span>
+          </div>
+          <div class="mq-hud-item">
             <span class="mq-hud-label">Correct</span>
             <span class="mq-hud-value">${totalCorrect}</span>
           </div>
         </div>
         <div style="display:flex; gap:var(--mq-space-2);">
+          <button type="button" id="ss-mute-btn" class="mq-btn mq-btn-ghost mq-btn-sm" aria-label="Toggle sound">${(typeof localStorage !== 'undefined' && localStorage.getItem('mindquest_sound_muted_v1') === '1') ? '🔇' : '🔊'}</button>
           <button type="button" id="ss-restart-btn" class="mq-btn mq-btn-ghost mq-btn-sm">Restart</button>
           <button type="button" id="ss-exit-btn" class="mq-btn mq-btn-ghost mq-btn-sm">Exit</button>
         </div>
@@ -649,6 +726,15 @@ export function renderSceneShiftView(container) {
   }
 
   function bindGameplayEvents() {
+    const muteBtn = container.querySelector('#ss-mute-btn');
+    if (muteBtn) {
+      muteBtn.addEventListener('click', () => {
+        const muted = localStorage.getItem('mindquest_sound_muted_v1') === '1';
+        localStorage.setItem('mindquest_sound_muted_v1', muted ? '0' : '1');
+        muteBtn.textContent = muted ? '🔊' : '🔇';
+      });
+    }
+
     const restartBtn = container.querySelector('#ss-restart-btn');
     if (restartBtn) restartBtn.addEventListener('click', startSession);
 

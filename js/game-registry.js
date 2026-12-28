@@ -38,7 +38,7 @@ export const MINDQUEST_GAMES = [
     gameId: 'scene_shift',
     storageType: 'sessions_v1',
     title: 'Scene Shift',
-    category: 'Memory & Attention',
+    category: 'Attention',
     filterGroup: 'memory',
     icon: '👁️',
     accentColor: '#9b8aff',
