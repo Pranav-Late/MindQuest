@@ -234,8 +234,8 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
 @keyframes mqfloat{0%{opacity:0;transform:scale(0)}20%{opacity:.9;transform:scale(1.15)}80%{opacity:.9;transform:translateY(-50px) rotate(12deg)}100%{opacity:0;transform:translateY(-70px)}}@keyframes mqburst{to{opacity:0;transform:scale(2.5) rotate(90deg)}}</style>
 <script>addEventListener('DOMContentLoaded',()=>{
 const read=()=>{try{return JSON.parse(localStorage.getItem('mindquest.v1'))||{}}catch{return{}}},T=a=>a.split('|')[{hi:1,mr:2}[read().profile?.lang]||0];
-const CAT={'Memory|याददाश्त|स्मरणशक्ती':'pattern number recall cards','Language|भाषा|भाषा':'synant wordle association sentence oddword','Attention|ध्यान|लक्ष':'oddsymbol stroop target reaction','Maths & Logic|गणित और तर्क|गणित आणि तर्क':'arithmetic patterns missing logic','Thought|सोच|विचार':'chain','Speech|बोलना|बोलणे':'describe letters explain topic'};
-const NM={pattern:'Pattern Memory',synant:'Synonyms & Antonyms',oddsymbol:'Different Symbol',arithmetic:'Mental Arithmetic',number:'Number Memory',wordle:'Word Guess',stroop:'Colour Word',patterns:'Patterns',recall:'Recall',association:'Word Association',target:'Target',missing:'Missing Number',cards:'Card Pairs',sentence:'Sentence Builder',reaction:'Reaction',logic:'Logic',chain:'Thought Chain',oddword:'Odd Word',describe:'Describe',letters:'Letters',explain:'Explain',topic:'Topic'};
+const CAT={'Memory|याददाश्त|स्मरणशक्ती':'pathkeeper scene-shift','Language|भाषा|भाषा':'word-burst','Maths & Logic|गणित और तर्क|गणित आणि तर्क':'math-meteor logic-circuit detectives-case market-master'};
+const NM={pathkeeper:'Pathkeeper','scene-shift':'Scene Shift','word-burst':'Word Burst','math-meteor':'Math Meteor','logic-circuit':'Logic Circuit','detectives-case':"The Detective's Case",'market-master':'Market Master'};
 const el=(tag,text,p)=>{const e=document.createElement(tag);e.textContent=text||'';p.append(e);return e},avg=a=>Math.round(a.reduce((x,y)=>x+y,0)/a.length),num=x=>Number.isFinite(x);
 let sig='';
 function dash(main){const st=read(),games=st.games||[],acts=st.activities||[],jr=st.journal||[],k=[games.length,acts.length,jr.length,st.profile?.lang].join();let d=document.getElementById('mqdash');if(d&&k===sig)return;sig=k;d?.remove();d=el('div','',document.createDocumentFragment());d.id='mqdash';d.className='mqc';main.prepend(d);
@@ -288,19 +288,23 @@ window.mqSpeak=(el,api,lang)=>{const li={en:0,hi:1,mr:2}[lang]??0,t=(e,h,m)=>[e,
 const add=(tag,txt,p)=>{const e=document.createElement(tag);e.textContent=txt||'';(p||box).append(e);return e},btn=(txt,fn,p)=>{const b=add('button',txt,p);b.type='button';b.onclick=fn;return b};
 el.classList.add('mqin');add('h2',t('Your feelings deserve to be heard.','आपकी भावनाएँ सुनी जानी चाहिए।','तुमच्या भावना ऐकल्या जायला हव्यात.'),el);
 add('p',t("Speak your heart out. Let's understand what you feel, what you can control, and what you can do next.",'दिल खोलकर बोलिए। समझें कि आप क्या महसूस करते हैं, क्या आपके बस में है और आगे क्या करें।','मन मोकळं करा. तुम्हाला काय वाटतं, काय तुमच्या हातात आहे आणि पुढे काय करायचं ते समजून घेऊ.'),el);
-const ok=add('input','',add('label','',el));ok.type='checkbox';ok.parentNode.append(' '+t('I am 18 or older and agree to send my words or voice to Google’s AI.','मेरी उम्र 18+ है और मैं अपने शब्द या आवाज़ Google के AI को भेजने के लिए सहमत हूँ।','माझे वय 18+ आहे आणि माझे शब्द किंवा आवाज Google च्या AI कडे पाठवायला मी सहमत आहे.'));
+const ok=add('input','',add('label','',el));ok.type='checkbox';ok.parentNode.append(' '+t('I am 18 or older and agree to send my words or voice to an AI service.','मेरी उम्र 18+ है और मैं अपने शब्द या आवाज़ AI सेवा को भेजने के लिए सहमत हूँ।','माझे वय 18+ आहे आणि माझे शब्द किंवा आवाज AI सेवेकडे पाठवायला मी सहमत आहे.'));
 const bar=add('div','',el),msg=add('p','',el),box=add('div','',el);msg.setAttribute('role','status');
 const say=s=>msg.textContent=s;
 function help(){box.innerHTML='';say('');add('h2',t('Please reach a person now','अभी किसी इंसान से बात करें','आत्ताच एखाद्या व्यक्तीशी बोला'));people()}
 function people(){add('p',t('Talk to a parent, an adult you trust or a therapist. In immediate danger, call 112.','माता-पिता, भरोसेमंद बड़े या थेरेपिस्ट से बात करें। तुरंत खतरे में 112 पर कॉल करें।','पालक, विश्वासू मोठी व्यक्ती किंवा थेरपिस्टशी बोला. तात्काळ धोक्यात 112 वर फोन करा.'));
 for(const[n,l]of[['14416','Tele-MANAS 14416'],['18008914416','1-800-891-4416'],['112','112']]){const a=add('a',l);a.href='tel:'+n;a.className='call'}}
 const risky=s=>RISK.some(r=>r.test(s.normalize('NFC')));
-function reset(){if(rec?.state==='recording'){rec.onstop=null;rec.stop()}stream?.getTracks().forEach(x=>x.stop());clearInterval(timer);blob=null;api.current.onAudio(null);box.innerHTML='';say('');mic.hidden=typed.hidden=false}
+function reset(){if(rec?.state==='recording'){rec.onstop=null;rec.stop()}stream?.getTracks().forEach(x=>x.stop());clearInterval(timer);blob=null;api.current.onAudio(null);box.innerHTML='';say('');mic.hidden=typed.hidden=up.hidden=false}
+function preview(b){blob=b;api.current.onAudio(blob);box.innerHTML='';say('');
+
+const a=add('audio');a.controls=true;URL.revokeObjectURL(url);a.src=url=URL.createObjectURL(blob);btn(t('Understand my recording','मेरी रिकॉर्डिंग समझें','माझं रेकॉर्डिंग समजून घ्या'),()=>submit(true));btn(t('Discard and record again','हटाकर फिर रिकॉर्ड करें','काढून पुन्हा रेकॉर्ड करा'),record)}
+async function upload(f){reset();if(!f)return;const bad=()=>say(t('Choose an audio file under 3 minutes and 20 MB.','3 मिनट और 20 MB से छोटी ऑडियो फ़ाइल चुनें।','3 मिनिटे आणि 20 MB पेक्षा लहान ऑडिओ फाइल निवडा.'));
+if(f.size>2e7)return bad();try{const c=new AudioContext(),a=await c.decodeAudioData(await f.arrayBuffer());c.close();if(a.duration>180)return bad()}catch{return bad()}if(alive)preview(f)}
 async function record(){reset();try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return say(e.name==='NotAllowedError'?t('Microphone permission is blocked. Allow it in your browser, or type.','माइक की अनुमति बंद है। ब्राउज़र में अनुमति दें या लिखें।','माइक परवानगी बंद आहे. ब्राउझरमध्ये परवानगी द्या किंवा लिहा.'):t('No microphone found. You can type instead.','माइक नहीं मिला। आप लिख सकते हैं।','माइक सापडला नाही. तुम्ही लिहू शकता.'))}
 if(!alive)return stream.getTracks().forEach(x=>x.stop());
-const parts=[];rec=new MediaRecorder(stream);rec.ondataavailable=e=>parts.push(e.data);rec.onstop=()=>{clearInterval(timer);stream.getTracks().forEach(x=>x.stop());blob=new Blob(parts,{type:rec.mimeType});api.current.onAudio(blob);box.innerHTML='';say('');
-const a=add('audio');a.controls=true;URL.revokeObjectURL(url);a.src=url=URL.createObjectURL(blob);btn(t('Understand my recording','मेरी रिकॉर्डिंग समझें','माझं रेकॉर्डिंग समजून घ्या'),()=>submit(true));btn(t('Discard and record again','हटाकर फिर रिकॉर्ड करें','काढून पुन्हा रेकॉर्ड करा'),record)};
-rec.start();mic.hidden=typed.hidden=true;let s=0;const stop=btn('',()=>{rec.stop();mic.hidden=typed.hidden=false});stop.className='mqrec';const tick=()=>{stop.textContent=`⏹ ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} · `+t('Stop','रोकें','थांबवा');if(s++>=120)stop.onclick()};tick();timer=setInterval(tick,1000)}
+const parts=[];rec=new MediaRecorder(stream);rec.ondataavailable=e=>parts.push(e.data);rec.onstop=()=>{clearInterval(timer);stream.getTracks().forEach(x=>x.stop());preview(new Blob(parts,{type:rec.mimeType}))};
+rec.start();mic.hidden=typed.hidden=up.hidden=true;let s=0;const stop=btn('',()=>{rec.stop();mic.hidden=typed.hidden=up.hidden=false});stop.className='mqrec';const tick=()=>{stop.textContent=`⏹ ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} · `+t('Stop','रोकें','थांबवा');if(s++>=120)stop.onclick()};tick();timer=setInterval(tick,1000)}
 async function wav(b){const c=new AudioContext(),a=await c.decodeAudioData(await b.arrayBuffer());c.close();const o=new OfflineAudioContext(1,Math.ceil(a.duration*16000),16000),n=o.createBufferSource();n.buffer=a;n.connect(o.destination);n.start();
 const d=(await o.startRendering()).getChannelData(0),v=new DataView(new ArrayBuffer(44+d.length*2)),w=(p,s)=>[...s].forEach((c,i)=>v.setUint8(p+i,c.charCodeAt(0)));
 w(0,'RIFF');v.setUint32(4,36+d.length*2,true);w(8,'WAVEfmt ');[[16,16,4],[20,1,2],[22,1,2],[24,16000,4],[28,32000,4],[32,2,2],[34,16,2]].forEach(([p,x,s])=>s===4?v.setUint32(p,x,true):v.setUint16(p,x,true));w(36,'data');v.setUint32(40,d.length*2,true);d.forEach((x,i)=>v.setInt16(44+i*2,Math.max(-1,Math.min(1,x))*32767,true));
@@ -317,10 +321,10 @@ async function submit(voice){if(busy)return;const text=(api.current.text||'').tr
 if(!voice&&!text)return say('Type something in the box above first.');
 if(!voice&&risky(text))return help();
 if(voice&&!ok.checked)return say('Tick the box above so AI can listen to your recording.');
-busy=true;say('⏳ Understanding…');const sent=blob;let d,ai=false,words=text;
-try{if(ok.checked){const r=await fetch('/api/understand',{method:'POST',headers:{'content-type':'application/json'},signal:AbortSignal.timeout(70000),body:JSON.stringify(voice?{audio:await wav(sent)}:{text})});const j=await r.json();if(!r.ok)throw Error(j.error);d=j;ai=true}}catch{}
+busy=true;say('⏳ Understanding…');const sent=blob;let d,ai=false,words=text,why='';
+try{if(ok.checked){const r=await fetch('/api/understand',{method:'POST',headers:{'content-type':'application/json'},signal:AbortSignal.timeout(70000),body:JSON.stringify(voice?{audio:await wav(sent)}:{text})});const j=await r.json();if(!r.ok)throw Error(j.error);d=j;ai=true}}catch(e){why=location.protocol==='file:'?'You opened the HTML file directly. Run "node server.js" and open http://localhost:3000':e.message;console.error(why)}
 busy=false;if(!alive||voice&&sent!==blob)return;
-if(voice){if(!d)return say('Could not reach the AI to hear your recording. Type a few words instead.');if(d.transcript){api.current.onText(d.transcript);words=[text,d.transcript].filter(Boolean).join(' ')}}
+if(voice){if(!d)return say('Could not reach the AI to hear your recording. Reason: '+why);if(!d.transcript)return say('No clear speech was heard. Play the recording to check your microphone, then record again.');api.current.onText(d.transcript);words=[text,d.transcript].filter(Boolean).join(' ')}
 if(d&&(d.urgent||risky(d.transcript||'')))return help();
 const l=local(words);d={emotions:d?.emotions?.length?d.emotions:l.emotions,cause:d?.cause,control:[...new Set([...(d?.control||[]).map(x=>x.text),...l.control])].slice(0,8),outside:[...new Set([...(d?.outside||[]).map(x=>x.text),...l.outside])].slice(0,8),action:d?.actions?.[0]||l.actions[0]};
 feel(d,words,ai)}
@@ -350,6 +354,8 @@ add('h3','Keep this entry?');const end=m=>{yes.disabled=no.disabled=true;say(m)}
 const yes=btn('Store it',async()=>{yes.disabled=true;await api.current.onSave({text,emotions,trigger:`Intensity: ${before} → ${r.value}`,circle:done.map((x,i)=>({id:'ai'+i,text:x.text,zone:x.z})),actions:[d.action]});end('✓ Saved on this device.')});
 const no=btn("Don't store",()=>{reset();api.current.onReset();say('Nothing was saved.')});btn('Start new',()=>{reset();api.current.onReset()});people()}
 const mic=btn('🎙 '+t('Record my voice','आवाज़ रिकॉर्ड करें','आवाज रेकॉर्ड करा'),record,bar);mic.className='mqmic';const typed=btn('✍️ '+t('Understand my typed words','लिखे शब्द समझें','लिहिलेले शब्द समजून घ्या'),()=>{box.innerHTML='';submit(false)},bar);
+const file=add('input','',el);file.type='file';file.accept='audio/*';file.hidden=true;file.onchange=()=>{upload(file.files[0]);file.value=''};
+const up=btn('📁 '+t('Upload audio','ऑडियो अपलोड करें','ऑडिओ अपलोड करा'),()=>file.click(),bar);
 return()=>{alive=false;if(rec?.state==='recording'){rec.onstop=null;rec.stop()}stream?.getTracks().forEach(x=>x.stop());clearInterval(timer);URL.revokeObjectURL(url);el.innerHTML=''}};
 })();</script>
 <style>
