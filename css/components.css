@@ -1,0 +1,405 @@
+/* ==========================================================================
+   MindQuest — Reusable UI Components
+   Navbar, Buttons, Badges, Cards, Player Shell, Modal, Toast, Footer
+   ========================================================================== */
+
+/* Header / Navbar */
+.mq-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--mq-header-height);
+  display: flex;
+  align-items: center;
+  background: rgba(11, 16, 32, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--mq-border);
+}
+
+[data-theme='light'] .mq-header {
+  background: rgba(244, 247, 251, 0.84);
+}
+
+.mq-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.mq-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-family: var(--mq-font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.mq-brand-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--mq-violet), var(--mq-teal));
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(139, 92, 246, 0.3);
+  flex-shrink: 0;
+}
+
+.mq-brand-sub {
+  display: block;
+  font-family: var(--mq-font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--mq-text-muted);
+  letter-spacing: 0.02em;
+  margin-top: -2px;
+}
+
+.mq-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mq-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--mq-radius-full);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--mq-text-secondary);
+  border: 1px solid transparent;
+  background: transparent;
+  transition: background var(--mq-transition), color var(--mq-transition), border-color var(--mq-transition);
+  white-space: nowrap;
+}
+
+.mq-nav-link:hover {
+  background: var(--mq-surface-hover);
+  color: var(--mq-text);
+}
+
+.mq-nav-link.is-active {
+  background: rgba(139, 92, 246, 0.16);
+  border-color: rgba(139, 92, 246, 0.38);
+  color: var(--mq-text);
+}
+
+.mq-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Buttons */
+.mq-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 9px 16px;
+  border-radius: var(--mq-radius-sm);
+  border: 1px solid var(--mq-border);
+  background: var(--mq-surface-solid);
+  color: var(--mq-text);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: transform var(--mq-transition), background var(--mq-transition), border-color var(--mq-transition), box-shadow var(--mq-transition);
+  white-space: nowrap;
+}
+
+.mq-btn:hover {
+  background: var(--mq-surface-hover);
+  border-color: var(--mq-border-strong);
+  transform: translateY(-1px);
+}
+
+.mq-btn:active {
+  transform: translateY(0);
+}
+
+.mq-btn--primary {
+  background: linear-gradient(135deg, var(--mq-teal), #248a7c);
+  border-color: rgba(94, 234, 212, 0.3);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(47, 158, 143, 0.28);
+}
+
+.mq-btn--primary:hover {
+  background: linear-gradient(135deg, #35b09f, #279485);
+  border-color: rgba(94, 234, 212, 0.5);
+  box-shadow: 0 10px 24px rgba(47, 158, 143, 0.35);
+}
+
+.mq-btn--violet {
+  background: linear-gradient(135deg, var(--mq-violet), #6d28d9);
+  border-color: rgba(196, 181, 253, 0.3);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(139, 92, 246, 0.28);
+}
+
+.mq-btn--violet:hover {
+  background: linear-gradient(135deg, #9a6ef8, #7c3aed);
+}
+
+.mq-btn--danger {
+  color: #fecdd3;
+  border-color: rgba(251, 113, 133, 0.35);
+  background: rgba(251, 113, 133, 0.1);
+}
+
+[data-theme='light'] .mq-btn--danger {
+  color: #be123c;
+  background: rgba(244, 63, 94, 0.08);
+}
+
+.mq-btn--icon {
+  min-width: 40px;
+  padding: 0;
+  border-radius: var(--mq-radius-full);
+}
+
+.mq-btn--sm {
+  min-height: 34px;
+  padding: 6px 12px;
+  font-size: 0.84rem;
+}
+
+/* Badges / Pills */
+.mq-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--mq-radius-full);
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--mq-text-secondary);
+  border: 1px solid var(--mq-border);
+}
+
+.mq-pill--accent {
+  background: color-mix(in srgb, var(--accent, var(--mq-violet)) 16%, transparent);
+  color: color-mix(in srgb, var(--accent, var(--mq-violet)) 72%, var(--mq-text));
+  border-color: color-mix(in srgb, var(--accent, var(--mq-violet)) 38%, transparent);
+}
+
+/* Embedded Player Shell */
+.mq-player-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--mq-header-height));
+}
+
+.mq-player-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 20px;
+  background: var(--mq-bg-elevated);
+  border-bottom: 1px solid var(--mq-border);
+  flex-wrap: wrap;
+}
+
+.mq-player-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.mq-player-title {
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mq-player-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mq-player-frame-wrap {
+  position: relative;
+  flex: 1;
+  min-height: calc(100vh - var(--mq-header-height) - 62px);
+  background: #090d1a;
+}
+
+.mq-player-iframe {
+  width: 100%;
+  height: 100%;
+  min-height: calc(100vh - var(--mq-header-height) - 62px);
+  border: 0;
+  display: block;
+  background: #090d1a;
+}
+
+.mq-player-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--mq-bg);
+  color: var(--mq-text-muted);
+  gap: 12px;
+  transition: opacity 220ms ease;
+}
+
+.mq-player-loading.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mq-spinner {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid var(--mq-border);
+  border-top-color: var(--mq-teal-light);
+  animation: mq-spin 0.8s linear infinite;
+  margin: 0 auto 8px;
+}
+
+@keyframes mq-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Modal */
+.mq-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.mq-modal-backdrop[hidden] {
+  display: none;
+}
+
+.mq-modal {
+  width: 100%;
+  max-width: 540px;
+  background: var(--mq-surface-solid);
+  border: 1px solid var(--mq-border-strong);
+  border-radius: var(--mq-radius-lg);
+  padding: 24px;
+  box-shadow: var(--mq-shadow-md);
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.mq-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.mq-modal-body {
+  display: grid;
+  gap: 14px;
+  color: var(--mq-text-secondary);
+  font-size: 0.95rem;
+}
+
+.mq-modal-body ul {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+}
+
+.mq-modal-foot {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Toast */
+.mq-toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 80;
+  padding: 12px 16px;
+  border-radius: var(--mq-radius-sm);
+  background: var(--mq-surface-solid);
+  border: 1px solid var(--mq-border-strong);
+  box-shadow: var(--mq-shadow-md);
+  color: var(--mq-text);
+  font-size: 0.9rem;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.mq-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Footer */
+.mq-footer {
+  border-top: 1px solid var(--mq-border);
+  padding: 22px 0;
+  color: var(--mq-text-muted);
+  font-size: 0.85rem;
+}
+
+.mq-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@media (max-width: 720px) {
+  .mq-brand-sub {
+    display: none;
+  }
+
+  .mq-nav-link {
+    padding: 7px 11px;
+    font-size: 0.84rem;
+  }
+
+  .mq-player-toolbar {
+    padding: 10px 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mq-header-inner {
+    gap: 8px;
+  }
+
+  .mq-brand-text {
+    display: none;
+  }
+}

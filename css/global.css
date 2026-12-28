@@ -1,0 +1,190 @@
+/* ==========================================================================
+   MindQuest — Global Design Tokens & Base Styles
+   Consistent design language across dashboard, game player, and progress view.
+   Works fully offline with system font fallbacks.
+   ========================================================================== */
+
+:root {
+  /* Brand & Accent Palette */
+  --mq-bg: #0b1020;
+  --mq-bg-elevated: #111830;
+  --mq-surface: rgba(20, 28, 54, 0.82);
+  --mq-surface-solid: #141c36;
+  --mq-surface-hover: #1b2647;
+  --mq-border: rgba(148, 163, 184, 0.16);
+  --mq-border-strong: rgba(148, 163, 184, 0.3);
+
+  /* Text */
+  --mq-text: #f1f5f9;
+  --mq-text-secondary: #cbd5e1;
+  --mq-text-muted: #94a3b8;
+
+  /* MindQuest Signature Colors */
+  --mq-teal: #2f9e8f;
+  --mq-teal-light: #5eead4;
+  --mq-violet: #8b5cf6;
+  --mq-violet-light: #c4b5fd;
+  --mq-sky: #38bdf8;
+  --mq-amber: #fbbf24;
+  --mq-rose: #fb7185;
+  --mq-emerald: #34d399;
+
+  /* Typography */
+  --mq-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  --mq-font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mq-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Spacing & Radii */
+  --mq-radius-sm: 10px;
+  --mq-radius-md: 16px;
+  --mq-radius-lg: 22px;
+  --mq-radius-full: 999px;
+
+  /* Shadows */
+  --mq-shadow-sm: 0 4px 14px rgba(2, 6, 23, 0.28);
+  --mq-shadow-md: 0 12px 32px rgba(2, 6, 23, 0.42);
+  --mq-shadow-glow: 0 0 0 1px rgba(139, 92, 246, 0.25), 0 14px 40px rgba(47, 158, 143, 0.16);
+
+  /* Layout */
+  --mq-max-width: 1200px;
+  --mq-header-height: 68px;
+  --mq-transition: 180ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+[data-theme='light'] {
+  --mq-bg: #f4f7fb;
+  --mq-bg-elevated: #e9eff7;
+  --mq-surface: rgba(255, 255, 255, 0.9);
+  --mq-surface-solid: #ffffff;
+  --mq-surface-hover: #f8fafc;
+  --mq-border: rgba(15, 23, 42, 0.1);
+  --mq-border-strong: rgba(15, 23, 42, 0.2);
+
+  --mq-text: #0f172a;
+  --mq-text-secondary: #334155;
+  --mq-text-muted: #64748b;
+
+  --mq-shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
+  --mq-shadow-md: 0 12px 30px rgba(15, 23, 42, 0.1);
+  --mq-shadow-glow: 0 0 0 1px rgba(47, 158, 143, 0.22), 0 14px 36px rgba(139, 92, 246, 0.12);
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--mq-font-sans);
+  color: var(--mq-text);
+  background: var(--mq-bg);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Ambient Background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(640px 420px at 10% -5%, rgba(139, 92, 246, 0.18), transparent 65%),
+    radial-gradient(620px 400px at 92% 8%, rgba(47, 158, 143, 0.16), transparent 65%),
+    radial-gradient(560px 380px at 50% 100%, rgba(56, 189, 248, 0.1), transparent 65%);
+}
+
+[data-theme='light'] body::before {
+  background:
+    radial-gradient(640px 420px at 10% -5%, rgba(139, 92, 246, 0.12), transparent 65%),
+    radial-gradient(620px 400px at 92% 8%, rgba(47, 158, 143, 0.12), transparent 65%),
+    radial-gradient(560px 380px at 50% 100%, rgba(56, 189, 248, 0.08), transparent 65%);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--mq-font-display);
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--mq-sky);
+  outline-offset: 2px;
+}
+
+.mq-container {
+  width: 100%;
+  max-width: var(--mq-max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.mq-app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.mq-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.mq-main--padded {
+  padding: 28px 0 60px;
+}
+
+.mq-muted {
+  color: var(--mq-text-muted);
+}
+
+.mq-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,19 @@
+# Environment variables & secrets (NEVER commit!)
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Internal agent & system folders
+.gemini/
+System Volume Information/
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
