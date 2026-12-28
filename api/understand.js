@@ -105,7 +105,7 @@ async function understandGemini(apiKey, { audio, text }) {
   return JSON.parse(j.candidates[0].content.parts.map((p) => p.text || '').join(''));
 }
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method not allowed' });
