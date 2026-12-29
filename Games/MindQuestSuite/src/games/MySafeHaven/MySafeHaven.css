@@ -325,3 +325,54 @@
 @media (max-width: 820px) {
   .msh-design-grid, .msh-env-grid, .msh-dash-grid { grid-template-columns: 1fr; }
 }
+
+/* Pictorial object palette, rotation controls & Save My Design */
+.msh-obj-grid-pic {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  max-height: 225px !important;
+  padding: 4px 2px;
+}
+.msh-obj-pic-btn {
+  display: grid !important;
+  place-items: center !important;
+  padding: 6px !important;
+  height: 58px !important;
+  border-radius: 12px !important;
+  border: 1.5px solid var(--msh-border) !important;
+  background: #fffdf9 !important;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease !important;
+}
+.msh-obj-pic-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  border-color: #6b8e78 !important;
+  box-shadow: 0 6px 14px rgba(107, 74, 53, 0.14);
+}
+.msh-obj-thumb {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.msh-save-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.msh-save-row .msh-btn {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+.msh-save-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #e3f5ea;
+  border: 1px solid #84c9a1;
+  color: #165934;
+  font-size: 12px;
+  font-weight: 700;
+}

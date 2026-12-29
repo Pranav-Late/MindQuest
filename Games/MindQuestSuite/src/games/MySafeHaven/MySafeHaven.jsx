@@ -10,6 +10,9 @@ import {
   Check,
   Plus,
   Minus,
+  RotateCcw,
+  RotateCw,
+  Save,
   Volume2,
   Calendar,
   HeartHandshake,
@@ -26,7 +29,7 @@ import {
   DEFAULT_PLACEMENT,
 } from './havenCatalog';
 import { MSH_TEXT } from './havenTranslations';
-import RoomCanvas from './RoomCanvas';
+import RoomCanvas, { HavenObjectSvg } from './RoomCanvas';
 import BrainyMascot from '../../components/BrainyMascot';
 import './MySafeHaven.css';
 
@@ -95,6 +98,7 @@ export default function MySafeHaven({
   const [ambientSound, setAmbientSound] = useState('rain');
   const [items, setItems] = useState(DEFAULT_PLACEMENT);
   const [selectedUid, setSelectedUid] = useState(null);
+  const [saveNotice, setSaveNotice] = useState('');
 
   // Comfort corner & real-life transfer
   const [comfortPicks, setComfortPicks] = useState(['plants', 'lighting']);
@@ -129,9 +133,43 @@ export default function MySafeHaven({
       x: 32 + Math.floor(Math.random() * 36),
       y: 48 + Math.floor(Math.random() * 32),
       scale: 1,
+      rotate: 0,
     };
     setItems((prev) => [...prev, nextItem]);
     setSelectedUid(uid);
+  };
+
+  const rotateItem = (uid, deltaDeg) => {
+    setItems((prev) =>
+      prev.map((it) => {
+        if (it.uid !== uid) return it;
+        const nextDeg = ((it.rotate || 0) + deltaDeg) % 360;
+        return { ...it, rotate: nextDeg };
+      })
+    );
+  };
+
+  const saveCurrentDesign = () => {
+    const saved = {
+      id: `haven-${Date.now()}`,
+      name: spaceName.trim() || `${t.envs[envId]} Design`,
+      createdAt: new Date().toISOString(),
+      envId,
+      wallId,
+      isNight,
+      glowLevel,
+      ambientSound,
+      items,
+      comfortPicks,
+    };
+    const nextStore = {
+      ...store,
+      spaces: [saved, ...store.spaces].slice(0, 25),
+    };
+    setStore(nextStore);
+    saveStore(user, nextStore);
+    setSaveNotice(`Saved "${saved.name}" to My Designs!`);
+    window.setTimeout(() => setSaveNotice(''), 2600);
   };
 
   const moveItem = (uid, x, y) => {
@@ -493,8 +531,14 @@ export default function MySafeHaven({
                 />
                 {selectedItem && (
                   <div className="msh-selected-bar">
-                    <span>{t.selectedControls} <strong>{t.objects[selectedItem.objId]}</strong></span>
+                    <span>{t.selectedControls} <strong>{t.objects[selectedItem.objId]}</strong> {selectedItem.rotate ? `(${selectedItem.rotate}°)` : ''}</span>
                     <div className="msh-top-right">
+                      <button type="button" className="msh-ctrl-btn" onClick={() => rotateItem(selectedItem.uid, -15)} title="Rotate left">
+                        <RotateCcw size={13} /> -15°
+                      </button>
+                      <button type="button" className="msh-ctrl-btn" onClick={() => rotateItem(selectedItem.uid, 15)} title="Rotate right">
+                        <RotateCw size={13} /> +15°
+                      </button>
                       <button type="button" className="msh-ctrl-btn" onClick={() => scaleItem(selectedItem.uid, -0.15)}>
                         <Minus size={13} /> {t.smaller}
                       </button>
@@ -569,16 +613,40 @@ export default function MySafeHaven({
                   </div>
                 </div>
 
-                {/* Draggable Object Adder */}
+                {/* Pictorial Object Adder */}
                 <div className="msh-panel-sec">
                   <small>{t.objectsLabel}</small>
-                  <div className="msh-obj-grid">
+                  <div className="msh-obj-grid msh-obj-grid-pic">
                     {ROOM_OBJECTS.map((o) => (
-                      <button key={o.id} type="button" className="msh-obj-btn" onClick={() => addObject(o.id)}>
-                        <Plus size={12} /> {t.objects[o.id]}
+                      <button
+                        key={o.id}
+                        type="button"
+                        className="msh-obj-btn msh-obj-pic-btn"
+                        onClick={() => addObject(o.id)}
+                        title={t.objects[o.id]}
+                        aria-label={`Add ${t.objects[o.id]}`}
+                      >
+                        <span className="msh-obj-thumb">
+                          <HavenObjectSvg objId={o.id} />
+                        </span>
                       </button>
                     ))}
                   </div>
+                </div>
+
+                {saveNotice && (
+                  <div className="msh-save-toast" role="status">
+                    <Check size={14} /> {saveNotice}
+                  </div>
+                )}
+
+                <div className="msh-save-row">
+                  <button type="button" className="msh-btn msh-btn-soft msh-btn-sm" onClick={saveCurrentDesign}>
+                    <Save size={14} /> Save My Design
+                  </button>
+                  <button type="button" className="msh-btn msh-btn-soft msh-btn-sm" onClick={() => setShowGallery(true)}>
+                    <Lock size={14} /> My Designs ({store.spaces.length})
+                  </button>
                 </div>
 
                 <button type="button" className="msh-btn msh-btn-primary msh-full" onClick={() => setPhase('comfort')}>
@@ -588,6 +656,7 @@ export default function MySafeHaven({
             </div>
           </div>
         </div>
+        {galleryModal}
       </div>
     );
   }

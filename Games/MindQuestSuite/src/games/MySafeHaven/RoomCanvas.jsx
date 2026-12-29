@@ -302,6 +302,7 @@ export default function RoomCanvas({
               top: `${item.y}%`,
               width: meta.w * (item.scale || 1),
               height: meta.h * (item.scale || 1),
+              transform: `translate(-50%, -50%) rotate(${item.rotate || 0}deg)`,
               cursor: interactive ? 'grab' : 'default',
             }}
             onPointerDown={(e) => {
