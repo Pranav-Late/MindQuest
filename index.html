@@ -238,7 +238,7 @@ const CAT={'Memory|याददाश्त|स्मरणशक्ती':'pat
 const NM={pathkeeper:'Pathkeeper','scene-shift':'Scene Shift','word-burst':'Word Burst','math-meteor':'Math Meteor','logic-circuit':'Logic Circuit','detectives-case':"The Detective's Case",'market-master':'Market Master'};
 const el=(tag,text,p)=>{const e=document.createElement(tag);e.textContent=text||'';p.append(e);return e},avg=a=>Math.round(a.reduce((x,y)=>x+y,0)/a.length),num=x=>Number.isFinite(x);
 let sig='';
-function dash(main){const st=read(),games=st.games||[],acts=st.activities||[],jr=st.journal||[],k=[games.length,acts.length,jr.length,st.profile?.lang].join();let d=document.getElementById('mqdash');if(d&&k===sig)return;sig=k;d?.remove();d=el('div','',document.createDocumentFragment());d.id='mqdash';d.className='mqc';main.prepend(d);
+function dash(main){const st=read(),games=st.games||[],acts=st.activities||[],jr=st.journal||[],k=[games.length,acts.length,jr.length,st.profile?.lang,(localStorage.getItem('mindquest_sessions_v1')||'').length,(localStorage.getItem('mindquest_real_life_sessions_v1')||'').length].join();let d=document.getElementById('mqdash');if(d&&k===sig)return;sig=k;d?.remove();d=el('div','',document.createDocumentFragment());d.id='mqdash';d.className='mqc';main.prepend(d);
 el('h2','📊 '+T('My skill dashboard|मेरा कौशल डैशबोर्ड|माझा कौशल्य डॅशबोर्ड'),d);const grid=el('div','',d);grid.className='g';const tile=h=>{const t=el('div','',grid);t.className='t';el('h2',h,t);return t},none=t=>el('p',T('Not enough data yet.|अभी पर्याप्त जानकारी नहीं।|अजून पुरेशी माहिती नाही.'),t);
 const sk=Object.entries(CAT).map(([n,ids])=>{const v=games.filter(g=>ids.split(' ').includes(g.game)&&num(g.score)).slice(-5).map(g=>g.score);return v.length?[T(n),avg(v)]:null}).filter(Boolean).sort((a,b)=>b[1]-a[1]);
 let t=tile(T('Skills|कौशल|कौशल्ये'));sk.forEach(([n,v])=>{el('p',`${n}: ${v}/100`,t);const b=el('div','',t);b.className='bar';el('i','',b).style.width=v+'%'});if(!sk.length)none(t);
@@ -246,12 +246,168 @@ if(sk.length>1&&sk[0][1]>sk.at(-1)[1]){el('p','💪 '+T('Stronger|बेहत�
 t=tile(T('Speed and accuracy|गति और सटीकता|वेग आणि अचूकता'));const ac=games.map(g=>g.accuracy).filter(num),ms=games.map(g=>g.ms).filter(x=>num(x)&&x>0);if(ac.length)el('p','🎯 '+T('Average accuracy|औसत सटीकता|सरासरी अचूकता')+': '+avg(ac)+'%',t);if(ms.length)el('p','⚡ '+T('Average response time|औसत प्रतिक्रिया समय|सरासरी प्रतिसाद वेळ')+': '+(avg(ms)/1000).toFixed(1)+' s',t);if(!ac.length&&!ms.length)none(t);
 t=tile(T('Personal bests|निजी रिकॉर्ड|वैयक्तिक विक्रम'));const best={};games.filter(g=>num(g.score)).forEach(g=>best[g.game]=Math.max(best[g.game]??0,g.score));Object.entries(best).forEach(([g,v])=>el('p',`🏅 ${NM[g]||g}: ${v}`,t));if(!games.length)none(t);
 t=tile(T('Response capability|जवाब देने की क्षमता|प्रतिसाद क्षमता'));const sc=acts.filter(a=>a.type==='scenario');if(sc.length){el('p','🧭 '+T('Scenarios completed|पूरी की गई स्थितियाँ|पूर्ण केलेले प्रसंग')+': '+sc.length,t);el('p','✍️ '+T('Answered in your own words|अपने शब्दों में जवाब|स्वतःच्या शब्दांत उत्तर')+': '+Math.round(sc.filter(a=>a.note).length/sc.length*100)+'%',t)}else none(t);
-t=tile(T('Daily mood (last 7 days)|रोज़ का मूड (7 दिन)|रोजचा मूड (7 दिवस)'));let any=false;for(let i=6;i>=0;i--){const day=new Date(Date.now()-i*864e5),is=x=>new Date(x.ts).toDateString()===day.toDateString(),em=[...new Set(jr.filter(is).flatMap(j=>j.emotions||[]))],n=acts.filter(a=>is(a)&&(a.type==='breathing'||a.type==='creative')).length;if(!em.length&&!n)continue;any=true;const w=em.join(', '),hard=/ang|anx|sad|frust|overw|guilt|embar|jeal|stress|worr|fear/i.test(w),good=/hope|happy|calm|glad|excit|proud/i.test(w);el('p',`${day.toLocaleDateString(undefined,{weekday:'short'})} ${!em.length?'🧘':hard&&good?'😐':hard?'😟':good?'😊':'🙂'} ${w}${n?` · ${T('calming activities|शांत गतिविधियाँ|शांत कृती')}: ${n}`:''}`,t)}if(!any)none(t);el('small',T('Based on feelings saved in Brain Dump and your calming activities. It is not a diagnosis.|Brain Dump में सहेजी भावनाओं पर आधारित। यह निदान नहीं है।|Brain Dump मधील जतन भावनांवर आधारित. हे निदान नाही.'),t)}
+t=tile(T('Daily mood (last 7 days)|रोज़ का मूड (7 दिन)|रोजचा मूड (7 दिवस)'));let any=false;for(let i=6;i>=0;i--){const day=new Date(Date.now()-i*864e5),is=x=>new Date(x.ts).toDateString()===day.toDateString(),em=[...new Set(jr.filter(is).flatMap(j=>j.emotions||[]))],n=acts.filter(a=>is(a)&&(a.type==='breathing'||a.type==='creative')).length;if(!em.length&&!n)continue;any=true;const w=em.join(', '),hard=/ang|anx|sad|frust|overw|guilt|embar|jeal|stress|worr|fear/i.test(w),good=/hope|happy|calm|glad|excit|proud/i.test(w);el('p',`${day.toLocaleDateString(undefined,{weekday:'short'})} ${!em.length?'🧘':hard&&good?'😐':hard?'😟':good?'😊':'🙂'} ${w}${n?` · ${T('calming activities|शांत गतिविधियाँ|शांत कृती')}: ${n}`:''}`,t)}if(!any)none(t);el('small',T('Based on feelings saved in Brain Dump and your calming activities. It is not a diagnosis.|Brain Dump में सहेजी भावनाओं पर आधारित। यह निदान नहीं है।|Brain Dump मधील जतन भावनांवर आधारित. हे निदान नाही.'),t);
+const safeArr=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch{return[]}};
+const fmtD=ts=>{if(!ts)return'—';const dt=new Date(ts);return isNaN(dt)?'—':dt.toLocaleDateString(undefined,{month:'short',day:'numeric'})};
+const fmtMs=ms=>num(ms)&&ms>0?(ms/1000).toFixed(1)+' s':'—';
+const signed=(n,unit='')=>n>0?'+'+n+unit:n<0?n+unit:'0'+unit;
+const daysOf=arr=>new Set(arr.map(x=>new Date(x.ts||x.timestamp||x.completed_at||x.started_at||0).toDateString())).size;
+const nativeSessions=safeArr('mindquest_sessions_v1').map(s=>({game:(s.gameId||'').toLowerCase().replace(/_/g,'-'),score:num(Number(s.score))?Number(s.score):null,accuracy:num(Number(s.accuracy))?Number(s.accuracy):null,ms:num(Number(s.completionTimeMs))?Number(s.completionTimeMs):null,ts:new Date(s.timestamp||s.completedAt||Date.now()).getTime()}));
+const realLifeSessions=safeArr('mindquest_real_life_sessions_v1').filter(s=>s&&s.completion_status==='completed').sort((a,b)=>new Date(a.completed_at||a.started_at)-new Date(b.completed_at||b.started_at));
+const allGames=[...games.map(g=>({...g,game:(g.game||'').toLowerCase()})),...nativeSessions].sort((a,b)=>(a.ts||0)-(b.ts||0));
+const mkCard=(grid,label,val,hint)=>{const c=el('div','',grid);c.className='mq-bva-card';const k=el('span',label,c);k.className='mq-bva-k';const v=el('div',val,c);v.className='mq-bva-v';if(hint){const h=el('span',hint,c);h.className='mq-bva-hint'}};
+
+const cogSec=el('section','',d);cogSec.className='mq-bva-section';
+const cogTitle=el('h3','🧠 '+T('Before vs After — Cognition','पहले बनाम बाद — दिमागी अभ्यास','आधी आणि नंतर — बौद्धिक सराव'),cogSec);cogTitle.className='mq-bva-title';
+const cogSub=el('p',T('Click any skill label to view your initial baseline, recent changes, response time, and consistency.','किसी भी कौशल पर क्लिक करके अपनी शुरुआती और हाल की स्थिति देखें।','कोणत्याही कौशल्यावर क्लिक करून सुरुवातीची आणि अलीकडची माहिती पाहा.'),cogSec);cogSub.className='mq-bva-sub';
+const cogTabs=el('div','',cogSec);cogTabs.className='mq-bva-tabs';
+const cogPanelWrap=el('div','',cogSec);
+const cogDefs=[
+  {id:'memory',label:'Memory',icon:'🧭',ids:['pathkeeper'],focusHint:'Spatial route recall & sequence holding'},
+  {id:'attention',label:'Attention',icon:'👁️',ids:['scene-shift'],focusHint:'Visual observation & spotting subtle changes'},
+  {id:'language',label:'Vocabulary & Language',icon:'🌸',ids:['word-burst'],focusHint:'Expressive fluency & word retrieval (EN/HI/MR)'},
+  {id:'maths',label:'Maths & Logic',icon:'⚡',ids:['math-meteor','logic-circuit','detectives-case','market-master'],focusHint:'Arithmetic fluency, deduction & logic puzzles'}
+];
+let activeCog=null;
+function renderCogPanel(def){
+  cogPanelWrap.innerHTML='';
+  cogTabs.querySelectorAll('.mq-bva-btn').forEach(b=>b.classList.toggle('is-active',b.dataset.id===activeCog));
+  if(!def)return;
+  const p=el('div','',cogPanelWrap);p.className='mq-bva-panel';
+  const hd=el('div','',p);hd.className='mq-bva-panel-head';
+  el('h3',def.icon+' '+def.label+' — Before vs After',hd);
+  const cl=el('button','Close ✕',hd);cl.type='button';cl.className='mq-bva-close';cl.onclick=()=>{activeCog=null;renderCogPanel(null)};
+  const items=allGames.filter(g=>def.ids.includes(g.game));
+  const ggrid=el('div','',p);ggrid.className='mq-bva-grid';
+  if(!items.length){
+    mkCard(ggrid,'Initial Accuracy','No sessions yet','Play a '+def.label+' game to record your baseline.');
+    mkCard(ggrid,'Initial Focus / Performance',def.focusHint,'Recorded automatically after your first round.');
+    mkCard(ggrid,'Consistency of Participation','0 sessions','Your active days and rhythm will appear here.');
+  } else {
+    const first=items[0],last=items[items.length-1];
+    const early=items.slice(0,Math.max(1,Math.min(3,Math.ceil(items.length/2))));
+    const recent=items.slice(-Math.max(1,Math.min(3,Math.ceil(items.length/2))));
+    const accArr=arr=>arr.map(x=>x.accuracy).filter(num);
+    const scArr=arr=>arr.map(x=>x.score).filter(num);
+    const msArr=arr=>arr.map(x=>x.ms).filter(x=>num(x)&&x>0);
+    const initAcc=num(first.accuracy)?first.accuracy:(accArr(early).length?avg(accArr(early)):null);
+    const recAcc=accArr(recent).length?avg(accArr(recent)):null;
+    const initScore=num(first.score)?first.score:(scArr(early).length?avg(scArr(early)):null);
+    const recScore=scArr(recent).length?avg(scArr(recent)):null;
+    const initMs=num(first.ms)&&first.ms>0?first.ms:(msArr(early).length?avg(msArr(early)):null);
+    const recMs=msArr(recent).length?avg(msArr(recent)):null;
+    const perfDiff=(initScore!==null&&recScore!==null&&items.length>1)?recScore-initScore:null;
+    const accDiff=(initAcc!==null&&recAcc!==null&&items.length>1)?recAcc-initAcc:null;
+    const msDiff=(initMs!==null&&recMs!==null&&items.length>1)?Math.round((recMs-initMs)/100)/10:null;
+    mkCard(ggrid,'Initial Accuracy',initAcc!==null?initAcc+'%':'—','First recorded: '+fmtD(first.ts)+' ('+(NM[first.game]||first.game)+')');
+    mkCard(ggrid,'Initial Performance / Focus',initScore!==null?initScore+' / 100':'Practiced',def.focusHint);
+    mkCard(ggrid,'Changes in Performance',perfDiff!==null?signed(perfDiff,' pts'):(items.length===1?'Baseline set':'—'),items.length>1?'Early avg '+(initScore??'—')+' → Recent avg '+(recScore??'—'):'Complete another round to compare.');
+    mkCard(ggrid,'Change in Response Time',msDiff!==null?signed(msDiff,' s'):fmtMs(initMs),initMs!==null&&recMs!==null&&items.length>1?'Early '+fmtMs(initMs)+' → Recent '+fmtMs(recMs):'Recorded where games track reaction timing.');
+    mkCard(ggrid,'Shift in Accuracy',accDiff!==null?signed(accDiff,'%'):(initAcc!==null?initAcc+'%':'—'),initAcc!==null&&recAcc!==null&&items.length>1?'Early '+initAcc+'% → Recent '+recAcc+'%':'Practice pattern over recent rounds.');
+    mkCard(ggrid,'Consistency of Participation',items.length+' session'+(items.length===1?'':'s'),daysOf(items)+' active day(s) · Latest: '+fmtD(last.ts));
+  }
+  const note=el('div','ℹ️ Important: Game scores, response times, and accuracy percentages reflect personal practice patterns only. They are NOT scientific proof of cognitive improvement or a clinical assessment.',p);
+  note.className='mq-bva-note';
+}
+cogDefs.forEach(def=>{
+  const b=el('button',def.icon+' '+def.label,cogTabs);b.type='button';b.className='mq-bva-btn';b.dataset.id=def.id;
+  b.onclick=()=>{activeCog=activeCog===def.id?null:def.id;renderCogPanel(activeCog?def:null)};
+});
+
+const emSec=el('section','',d);emSec.className='mq-bva-section';
+const emTitle=el('h3','🌿 '+T('Before vs After — Emotional Space & Reality Integration','पहले बनाम बाद — भावनात्मक जगह और असली हालात','आधी आणि नंतर — भावनांची जागा आणि खरे प्रसंग'),emSec);emTitle.className='mq-bva-title';
+const emSub=el('p',T('Click any activity label to reflect on your initial choices, creative themes, consistency, and well-being snapshots.','किसी भी गतिविधि पर क्लिक करके अपनी शुरुआती रचना, जवाब और बदलाव देखें।','कोणत्याही कृतीवर क्लिक करून तुमची सुरुवातीची रचना, उत्तरे आणि बदल पाहा.'),emSec);emSub.className='mq-bva-sub';
+const emTabs=el('div','',emSec);emTabs.className='mq-bva-tabs';
+const emPanelWrap=el('div','',emSec);
+const emDefs=[
+  {id:'colour-my-feelings',label:'Colour My Feelings',icon:'🎨',kind:'creative',match:'colour',reflectGuide:'Notice whether early drawings felt busy, intense, chaotic, or minimal—and whether later sessions shift toward calmer, balanced, or clearer expression.'},
+  {id:'my-safe-haven',label:'My Safe Haven',icon:'🏡',kind:'creative',match:'haven',reflectGuide:'Notice what your early room designs represented—clutter, empty space, or protective corners—and whether later decorations feel more organized, cozy, or mind-calming.'},
+  {id:'breathe-and-bloom',label:'Breathe & Bloom',icon:'🌿',kind:'breathing',match:'breathe',reflectGuide:'Notice how regular paced breathing sessions feel before and after—especially during busy or tense days.'},
+  {id:'real-life-mode',label:'Real Life Mode',icon:'🌱',kind:'reality',match:'real life',reflectGuide:'Compare how you initially approached everyday scenarios with how your reflections and perspective-taking evolve over time.'}
+];
+let activeEm=null;
+function renderEmPanel(def){
+  emPanelWrap.innerHTML='';
+  emTabs.querySelectorAll('.mq-bva-btn').forEach(b=>b.classList.toggle('is-active',b.dataset.id===activeEm));
+  if(!def)return;
+  const p=el('div','',emPanelWrap);p.className='mq-bva-panel';
+  const hd=el('div','',p);hd.className='mq-bva-panel-head';
+  el('h3',def.icon+' '+def.label+' — Reflection & Change',hd);
+  const cl=el('button','Close ✕',hd);cl.type='button';cl.className='mq-bva-close';cl.onclick=()=>{activeEm=null;renderEmPanel(null)};
+  const ggrid=el('div','',p);ggrid.className='mq-bva-grid';
+
+  if(def.kind==='reality'){
+    const rlAct=acts.filter(a=>a.type==='scenario');
+    const total=realLifeSessions.length||rlAct.length;
+    const firstRL=realLifeSessions[0]||null;
+    const lastRL=realLifeSessions.length>1?realLifeSessions[realLifeSessions.length-1]:null;
+    const reflCount=realLifeSessions.filter(s=>s.reflection_completed).length;
+    const perspCount=realLifeSessions.filter(s=>s.alternative_perspectives_viewed).length;
+    mkCard(ggrid,'Initial Response',firstRL?firstRL.scenario_title:(rlAct[0]?fmtD(rlAct[0].ts):'No scenario yet'),firstRL?(firstRL.custom_response||firstRL.selected_option_text||'Completed scenario'):'Complete a Real Life Mode scenario to save your first response.');
+    mkCard(ggrid,'Changes in Responses',lastRL?lastRL.scenario_title:(total===1?'Baseline recorded':'—'),lastRL?'Latest choice: '+(lastRL.custom_response||lastRL.selected_option_text||'Completed'):'Explore more scenarios to compare choices and perspectives.');
+    mkCard(ggrid,'Consistency & Reflection',total+' scenario'+(total===1?'':'s'),reflCount+' reflection(s) written · '+perspCount+' viewed alternate perspectives');
+  } else {
+    const matched=acts.filter(a=>a.type===def.kind&&String(a.label||'').toLowerCase().includes(def.match));
+    const total=matched.length;
+    const first=matched[0]||null,last=matched[matched.length-1]||null;
+    mkCard(ggrid,'Initial Practice',first?fmtD(first.ts):'No sessions yet',first?'First session recorded in '+def.label:'Open '+def.label+' to start your first calming snapshot.');
+    mkCard(ggrid,'Initial Drawings / Decorations',def.kind==='creative'?'Self-reflection lens':'Calm rhythm baseline',def.reflectGuide);
+    mkCard(ggrid,'Consistency',total+' session'+(total===1?'':'s'),total?daysOf(matched)+' active day(s) · Latest: '+fmtD(last?.ts):'Consistent short pauses matter more than session length.');
+  }
+
+  const firstJr=jr[0],lastJr=jr.length>1?jr[jr.length-1]:null;
+  const firstEm=firstJr?.emotions?.length?firstJr.emotions.join(', '):'No feelings logged yet';
+  const lastEm=lastJr?.emotions?.length?lastJr.emotions.join(', '):(firstJr?.emotions?.length?firstJr.emotions.join(', '):'—');
+  mkCard(ggrid,'Initial Well-Being Check-In',firstEm,firstJr?'From Brain Dump on '+fmtD(firstJr.ts):'Log feelings in Brain Dump to compare emotional tone over time.');
+  mkCard(ggrid,'Recent Well-Being Check-In',lastEm,lastJr?'From Brain Dump on '+fmtD(lastJr.ts):'More check-ins will help reveal personal patterns.');
+  mkCard(ggrid,'What Changed?',jr.length>1?'Compare tone & calm habits':'Early stage',jr.length>1?jr.length+' Brain Dump entries logged alongside your practice.':'Keep reflecting gently without judging yourself.');
+
+  const note=el('div','ℹ️ Reflection Note: Creative works, room designs, scenario choices, and emotional logs are personal self-reflection snapshots only. They are NOT diagnoses, psychological labels, or scientific proof of mental-health improvement.',p);
+  note.className='mq-bva-note';
+}
+emDefs.forEach(def=>{
+  const b=el('button',def.icon+' '+def.label,emTabs);b.type='button';b.className='mq-bva-btn';b.dataset.id=def.id;
+  b.onclick=()=>{activeEm=activeEm===def.id?null:def.id;renderEmPanel(activeEm?def:null)};
+});
+}
 setInterval(()=>{const main=document.querySelector('main');if(!read().profile||!main)return;if(/^#\/?progress/.test(location.hash))dash(main);else document.getElementById('mqdash')?.remove()},700);
 const busy=()=>/^#\/?(games\/|breathe|creative)/.test(location.hash)||document.querySelector('dialog[open],#mqwin')||/INPUT|TEXTAREA/.test(document.activeElement?.tagName)||document.documentElement.hasAttribute('data-still')||matchMedia('(prefers-reduced-motion:reduce)').matches;
 setInterval(()=>{if(busy()){document.querySelectorAll('.mqpop').forEach(x=>x.remove());return}if(document.hidden||Math.random()<.4)return;const b=el('button',['⭐','🧠','🎈','✨','🌸','🦋','💜'][Math.random()*7|0],document.body);b.className='mqpop';b.type='button';b.tabIndex=-1;b.setAttribute('aria-hidden','true');b.style[Math.random()<.5?'left':'right']='2%';b.style.top=20+Math.random()*55+'%';b.onclick=()=>{b.textContent='🎉';b.classList.add('hit');setTimeout(()=>b.remove(),500)};setTimeout(()=>b.remove(),4000)},2500)});</script>
 <link rel="stylesheet" href="./css/mq-impact.css" />
-</head>
+<style id="mq-bva-styles">
+.mq-bva-section{margin-top:18px;padding:18px;border-radius:18px;border:1px solid rgba(47,158,143,.22);background:rgba(244,251,245,.75)}
+:root[data-theme=dark] .mq-bva-section{background:rgba(13,29,20,.55);border-color:rgba(127,169,140,.22)}
+.mq-bva-title{font-size:1.08rem;font-weight:800;margin:0 0 4px;display:flex;align-items:center;gap:8px;color:#14301f}
+:root[data-theme=dark] .mq-bva-title{color:#f0fdf4}
+.mq-bva-sub{font-size:.82rem;color:#486b56;margin:0 0 12px}
+:root[data-theme=dark] .mq-bva-sub{color:#9cc4a8}
+.mq-bva-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.mq-bva-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid rgba(47,158,143,.28);background:#fff;color:#14301f;font-size:.86rem;font-weight:700;cursor:pointer;transition:transform .16s ease,background .16s ease,border-color .16s ease,box-shadow .16s ease}
+.mq-bva-btn:hover{transform:translateY(-1px);border-color:#16a34a;box-shadow:0 4px 12px rgba(22,163,74,.14)}
+.mq-bva-btn.is-active{background:#16a34a;border-color:#16a34a;color:#fff;box-shadow:0 6px 16px rgba(22,163,74,.25)}
+:root[data-theme=dark] .mq-bva-btn{background:#183224;color:#e6f7ed;border-color:rgba(127,169,140,.28)}
+:root[data-theme=dark] .mq-bva-btn.is-active{background:#2f9e8f;border-color:#5eead4;color:#fff}
+.mq-bva-panel{margin-top:14px;padding:16px;border-radius:16px;background:#fff;border:1px solid rgba(47,158,143,.2);box-shadow:0 8px 24px rgba(20,48,31,.07);animation:mqBvaIn .18s ease}
+:root[data-theme=dark] .mq-bva-panel{background:#15291e;border-color:rgba(127,169,140,.24);box-shadow:0 10px 26px rgba(0,0,0,.3)}
+@keyframes mqBvaIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.mq-bva-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.mq-bva-panel-head h3{margin:0;font-size:1rem;font-weight:800;color:#14301f}
+:root[data-theme=dark] .mq-bva-panel-head h3{color:#f0fdf4}
+.mq-bva-close{border:1px solid rgba(47,158,143,.25);background:transparent;color:inherit;border-radius:999px;padding:3px 10px;font-size:.78rem;font-weight:600;cursor:pointer}
+.mq-bva-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:720px){.mq-bva-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.mq-bva-grid{grid-template-columns:1fr}}
+.mq-bva-card{padding:11px 12px;border-radius:12px;background:#f4fbf5;border:1px solid rgba(47,158,143,.14)}
+:root[data-theme=dark] .mq-bva-card{background:#0f2117;border-color:rgba(127,169,140,.18)}
+.mq-bva-k{display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#4e755e;margin-bottom:3px}
+:root[data-theme=dark] .mq-bva-k{color:#8eb89c}
+.mq-bva-v{font-size:.96rem;font-weight:800;color:#14301f;line-height:1.3}
+:root[data-theme=dark] .mq-bva-v{color:#f0fdf4}
+.mq-bva-hint{display:block;font-size:.74rem;color:#527963;margin-top:3px;line-height:1.35}
+:root[data-theme=dark] .mq-bva-hint{color:#9cc4a8}
+.mq-bva-note{margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(47,158,143,.09);border:1px solid rgba(47,158,143,.18);font-size:.78rem;line-height:1.45;color:#2c563e}
+:root[data-theme=dark] .mq-bva-note{background:rgba(47,158,143,.14);color:#c3e6cf}
+</style></head>
   <body><div id="root"></div><style>:root{--color-violet-50:#F4FBF5;--color-violet-100:#DDF3E2;--color-violet-200:#C4E8CC;--color-violet-300:#8FBC8F;--color-violet-400:#5FAF7F;--color-violet-500:#2F9E8F;--color-violet-600:#23855A;--color-violet-700:#1F7A4D;--color-violet-800:#175E3B;--color-violet-900:#14301F;--color-violet-950:#0F2618;--color-emerald-50:#F4FBF5;--color-emerald-100:#DDF3E2;--color-emerald-200:#BFE6CA;--color-emerald-300:#BFE6CA;--color-emerald-400:#5FAF7F;--color-emerald-500:#2F9E8F;--color-green-50:#F4FBF5;--color-green-100:#DDF3E2;--color-green-200:#BFE6CA;--color-green-300:#BFE6CA;--color-green-400:#5FAF7F;--color-green-500:#2F9E8F;--color-teal-50:#EEF9F7;--color-teal-100:#D5F0EC;--color-teal-200:#B5E3DC;--color-teal-300:#B5E3DC;--color-teal-400:#5FAF7F;--color-teal-500:#2F9E8F;--color-sky-50:#EEF9F7;--color-sky-100:#D5F0EC;--color-sky-200:#B5E3DC;--color-sky-300:#B5E3DC;--color-sky-400:#5FAF7F;--color-sky-500:#2F9E8F;--color-lime-50:#F8FCEB;--color-lime-100:#EEF8CF;--color-lime-200:#DCF0A6;--color-lime-300:#DCF0A6;--color-lime-400:#5FAF7F;--color-lime-500:#2F9E8F;--color-yellow-50:#F8FCEB;--color-yellow-100:#EEF8CF;--color-yellow-200:#DCF0A6;--color-yellow-300:#DCF0A6;--color-yellow-400:#5FAF7F;--color-yellow-500:#2F9E8F;--color-amber-50:#F8FCEB;--color-amber-100:#EEF8CF;--color-amber-200:#DCF0A6;--color-amber-300:#DCF0A6;--color-amber-400:#5FAF7F;--color-amber-500:#2F9E8F;--color-pink-50:#F2F7F2;--color-pink-100:#E0EDE0;--color-pink-200:#C6DCC6;--color-pink-300:#C6DCC6;--color-pink-400:#5FAF7F;--color-pink-500:#2F9E8F;--color-purple-50:#F2F7F2;--color-purple-100:#E0EDE0;--color-purple-200:#C6DCC6;--color-purple-300:#C6DCC6;--color-purple-400:#5FAF7F;--color-purple-500:#2F9E8F;--color-orange-50:#F1F8EC;--color-orange-100:#E2F0D6;--color-orange-200:#CBE3B8;--color-orange-300:#CBE3B8;--color-orange-400:#5FAF7F;--color-orange-500:#2F9E8F;--color-slate-300:#C6DCC6;--color-slate-500:#4A6355;--color-slate-600:#4A6355;--color-slate-700:#14301F;--color-white:#FFFFFF;--page:#F4FBF5;--ink:#14301F;color-scheme:light;}:root[data-theme=dark]{--color-violet-50:#1E3628;--color-violet-100:#1E3628;--color-violet-200:#2A4A37;--color-violet-300:#7FA98C;--color-violet-400:#5FD39A;--color-violet-500:#56C2B2;--color-violet-600:#5FD39A;--color-violet-700:#5FD39A;--color-violet-800:#8AE3B8;--color-violet-900:#E8F5EC;--color-violet-950:#E8F5EC;--color-emerald-50:#16281E;--color-emerald-100:#1E3628;--color-emerald-200:#2A4A37;--color-emerald-300:#2A4A37;--color-emerald-400:#5FD39A;--color-emerald-500:#56C2B2;--color-green-50:#16281E;--color-green-100:#1E3628;--color-green-200:#2A4A37;--color-green-300:#2A4A37;--color-green-400:#5FD39A;--color-green-500:#56C2B2;--color-teal-50:#15292A;--color-teal-100:#1C3A38;--color-teal-200:#27504C;--color-teal-300:#27504C;--color-teal-400:#5FD39A;--color-teal-500:#56C2B2;--color-sky-50:#15292A;--color-sky-100:#1C3A38;--color-sky-200:#27504C;--color-sky-300:#27504C;--color-sky-400:#5FD39A;--color-sky-500:#56C2B2;--color-lime-50:#222C16;--color-lime-100:#2E3B1C;--color-lime-200:#425425;--color-lime-300:#425425;--color-lime-400:#5FD39A;--color-lime-500:#56C2B2;--color-yellow-50:#222C16;--color-yellow-100:#2E3B1C;--color-yellow-200:#425425;--color-yellow-300:#425425;--color-yellow-400:#5FD39A;--color-yellow-500:#56C2B2;--color-amber-50:#222C16;--color-amber-100:#2E3B1C;--color-amber-200:#425425;--color-amber-300:#425425;--color-amber-400:#5FD39A;--color-amber-500:#56C2B2;--color-pink-50:#1A261E;--color-pink-100:#25362B;--color-pink-200:#34493B;--color-pink-300:#34493B;--color-pink-400:#5FD39A;--color-pink-500:#56C2B2;--color-purple-50:#1A261E;--color-purple-100:#25362B;--color-purple-200:#34493B;--color-purple-300:#34493B;--color-purple-400:#5FD39A;--color-purple-500:#56C2B2;--color-orange-50:#1D2818;--color-orange-100:#283821;--color-orange-200:#394F2E;--color-orange-300:#394F2E;--color-orange-400:#5FD39A;--color-orange-500:#56C2B2;--color-slate-300:#34493B;--color-slate-500:#A9C4B3;--color-slate-600:#A9C4B3;--color-slate-700:#E8F5EC;--color-white:#16281E;--color-rose-50:#33201F;--color-rose-100:#42272A;--color-rose-200:#55303A;--color-rose-700:#FFB3BE;--page:#0E1A14;--ink:#E8F5EC;color-scheme:dark;}
 body{background:var(--page);color:var(--ink)}
 :root[data-theme=dark] :is(.bg-white\/70,.bg-white\/80,.bg-white\/90){background:#16281Ee6}
